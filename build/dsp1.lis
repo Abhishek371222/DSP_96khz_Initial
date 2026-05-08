@@ -1,0 +1,2020 @@
+P16
+00000	----
+00000			.area text(ROM,REL,CON)
+		;*******************************************************************
+		;* Atmel P16 ANSI C Code Generation	Version M-1.8 (Mar 13,2005)
+		;*******************************************************************
+		$CASE
+00000	----
+00000			.area data(RAM,REL,CON)
+			PUBLIC _biquad1ParamAddr2
+00000		_biquad1ParamAddr2	DS	1
+00001	----
+00000			.area idata(ROM,REL,CON)
+00000	0090 R		DW	_biquad1Parameters2
+00001	----
+00001			.area data(RAM,REL,CON)
+00001			DS	1
+00002	----
+00001			.area idata(ROM,REL,CON)
+00001	003A R		DW	_biquad1Type2
+00002	----
+00002			.area data(RAM,REL,CON)
+00002			DS	1
+00003	----
+00002			.area idata(ROM,REL,CON)
+00002	002A R		DW	_biquad1XoverType2
+00003	----
+00003			.area data(RAM,REL,CON)
+00003			DS	1
+00004	----
+00003			.area idata(ROM,REL,CON)
+00003	0014 R		DW	_biquad1RawFrequency2
+00004	----
+00004			.area data(RAM,REL,CON)
+00004			DS	1
+00005	----
+00004			.area idata(ROM,REL,CON)
+00004	0006 		DW	6
+00005	----
+00005			.area data(RAM,REL,CON)
+00005			DS 1
+00006	----
+00005			.area idata(ROM,REL,CON)
+00005	0000 		DW	0
+00006	----
+00006			.area data(RAM,REL,CON)
+			PUBLIC _biquad1ParamAddr9
+00006		_biquad1ParamAddr9	DS	1
+00007	----
+00006			.area idata(ROM,REL,CON)
+00006	0060 R		DW	_biquad1Parameters9
+00007	----
+00007			.area data(RAM,REL,CON)
+00007			DS	1
+00008	----
+00007			.area idata(ROM,REL,CON)
+00007	0034 R		DW	_biquad1Type9
+00008	----
+00008			.area data(RAM,REL,CON)
+00008			DS	1
+00009	----
+00008			.area idata(ROM,REL,CON)
+00008	0024 R		DW	_biquad1XoverType9
+00009	----
+00009			.area data(RAM,REL,CON)
+00009			DS	1
+0000A	----
+00009			.area idata(ROM,REL,CON)
+00009	0008 R		DW	_biquad1RawFrequency9
+0000A	----
+0000A			.area data(RAM,REL,CON)
+0000A			DS	1
+0000B	----
+0000A			.area idata(ROM,REL,CON)
+0000A	0006 		DW	6
+0000B	----
+0000B			.area data(RAM,REL,CON)
+0000B			DS 1
+0000C	----
+0000B			.area idata(ROM,REL,CON)
+0000B	0000 		DW	0
+0000C	----
+0000C			.area data(RAM,REL,CON)
+			PUBLIC _biquad1ParamAddr7
+0000C		_biquad1ParamAddr7	DS	1
+0000D	----
+0000C			.area idata(ROM,REL,CON)
+0000C	0058 R		DW	_biquad1Parameters7
+0000D	----
+0000D			.area data(RAM,REL,CON)
+0000D			DS	1
+0000E	----
+0000D			.area idata(ROM,REL,CON)
+0000D	0033 R		DW	_biquad1Type7
+0000E	----
+0000E			.area data(RAM,REL,CON)
+0000E			DS	1
+0000F	----
+0000E			.area idata(ROM,REL,CON)
+0000E	0023 R		DW	_biquad1XoverType7
+0000F	----
+0000F			.area data(RAM,REL,CON)
+0000F			DS	1
+00010	----
+0000F			.area idata(ROM,REL,CON)
+0000F	0006 R		DW	_biquad1RawFrequency7
+00010	----
+00010			.area data(RAM,REL,CON)
+00010			DS	1
+00011	----
+00010			.area idata(ROM,REL,CON)
+00010	0001 		DW	1
+00011	----
+00011			.area data(RAM,REL,CON)
+00011			DS 1
+00012	----
+00011			.area idata(ROM,REL,CON)
+00011	0000 		DW	0
+00012	----
+00012			.area data(RAM,REL,CON)
+			PUBLIC _biquad1ParamAddr6
+00012		_biquad1ParamAddr6	DS	1
+00013	----
+00012			.area idata(ROM,REL,CON)
+00012	0050 R		DW	_biquad1Parameters6
+00013	----
+00013			.area data(RAM,REL,CON)
+00013			DS	1
+00014	----
+00013			.area idata(ROM,REL,CON)
+00013	0032 R		DW	_biquad1Type6
+00014	----
+00014			.area data(RAM,REL,CON)
+00014			DS	1
+00015	----
+00014			.area idata(ROM,REL,CON)
+00014	0022 R		DW	_biquad1XoverType6
+00015	----
+00015			.area data(RAM,REL,CON)
+00015			DS	1
+00016	----
+00015			.area idata(ROM,REL,CON)
+00015	0004 R		DW	_biquad1RawFrequency6
+00016	----
+00016			.area data(RAM,REL,CON)
+00016			DS	1
+00017	----
+00016			.area idata(ROM,REL,CON)
+00016	0001 		DW	1
+00017	----
+00017			.area data(RAM,REL,CON)
+00017			DS 1
+00018	----
+00017			.area idata(ROM,REL,CON)
+00017	0000 		DW	0
+00018	----
+00018			.area data(RAM,REL,CON)
+			PUBLIC _biquad1ParamAddr15
+00018		_biquad1ParamAddr15	DS	1
+00019	----
+00018			.area idata(ROM,REL,CON)
+00018	0048 R		DW	_biquad1Parameters15
+00019	----
+00019			.area data(RAM,REL,CON)
+00019			DS	1
+0001A	----
+00019			.area idata(ROM,REL,CON)
+00019	0031 R		DW	_biquad1Type15
+0001A	----
+0001A			.area data(RAM,REL,CON)
+0001A			DS	1
+0001B	----
+0001A			.area idata(ROM,REL,CON)
+0001A	0021 R		DW	_biquad1XoverType15
+0001B	----
+0001B			.area data(RAM,REL,CON)
+0001B			DS	1
+0001C	----
+0001B			.area idata(ROM,REL,CON)
+0001B	0002 R		DW	_biquad1RawFrequency15
+0001C	----
+0001C			.area data(RAM,REL,CON)
+0001C			DS	1
+0001D	----
+0001C			.area idata(ROM,REL,CON)
+0001C	0001 		DW	1
+0001D	----
+0001D			.area data(RAM,REL,CON)
+0001D			DS 1
+0001E	----
+0001D			.area idata(ROM,REL,CON)
+0001D	0000 		DW	0
+0001E	----
+0001E			.area data(RAM,REL,CON)
+			PUBLIC _biquad1ParamAddr14
+0001E		_biquad1ParamAddr14	DS	1
+0001F	----
+0001E			.area idata(ROM,REL,CON)
+0001E	0040 R		DW	_biquad1Parameters14
+0001F	----
+0001F			.area data(RAM,REL,CON)
+0001F			DS	1
+00020	----
+0001F			.area idata(ROM,REL,CON)
+0001F	0030 R		DW	_biquad1Type14
+00020	----
+00020			.area data(RAM,REL,CON)
+00020			DS	1
+00021	----
+00020			.area idata(ROM,REL,CON)
+00020	0020 R		DW	_biquad1XoverType14
+00021	----
+00021			.area data(RAM,REL,CON)
+00021			DS	1
+00022	----
+00021			.area idata(ROM,REL,CON)
+00021	0000 R		DW	_biquad1RawFrequency14
+00022	----
+00022			.area data(RAM,REL,CON)
+00022			DS	1
+00023	----
+00022			.area idata(ROM,REL,CON)
+00022	0001 		DW	1
+00023	----
+00023			.area data(RAM,REL,CON)
+00023			DS 1
+00024	----
+00023			.area idata(ROM,REL,CON)
+00023	0000 		DW	0
+00024	----
+00024			.area data(RAM,REL,CON)
+			PUBLIC _dsp1InitAndRoute
+00024	----
+00000			.area text(ROM,REL,CON)
+		;          dspId -> BP-1
+00000		_dsp1InitAndRoute
+00000	7D0E 		DECW	XSPL
+		; #include <system.h>
+		; #include <libFX5000.h>
+		; #include "dspDesigner.h"
+		; #include "custom.h"
+		; #ifndef	_SKIP_DDD_NRPN_CTRL
+		; #include "midictrl.h"
+		; #endif	// _SKIP_DDD_NRPN_CTRL
+		; #include "BiquadCtrl.h"
+		; #include "memorymap.h"
+		; 
+		; // Biquad(s) - define, variable, ... 
+		; #define BIQUAD_ITEMCOUNT 6
+		; 
+		; 
+		; #define NUMBER_OF_BIQUAD_EXTRAFUNCTION 4
+		; 
+		; #define	BIQUAD2BANDCOUNT	6
+		; #define	BIQUAD9BANDCOUNT	6
+		; #define	BIQUAD7BANDCOUNT	1
+		; #define	BIQUAD6BANDCOUNT	1
+		; #define	BIQUAD15BANDCOUNT	1
+		; #define	BIQUAD14BANDCOUNT	1
+		; 
+		; #ifndef	_SKIP_DDD_NRPN_CTRL
+		; 
+		; 
+		; _FILTER_PARAM biquad1Parameters2[BIQUAD2BANDCOUNT], biquad1Parameters9[BIQUAD9BANDCOUNT], biquad1Parameters7[BIQUAD7BANDCOUNT], biquad1Parameters6[BIQUAD6BANDCOUNT], biquad1Parameters15[BIQUAD15BANDCOUNT], biquad1Parameters14[BIQUAD14BANDCOUNT];
+		; WORD biquad1Type2[BIQUAD2BANDCOUNT], biquad1Type9[BIQUAD9BANDCOUNT], biquad1Type7[BIQUAD7BANDCOUNT], biquad1Type6[BIQUAD6BANDCOUNT], biquad1Type15[BIQUAD15BANDCOUNT], biquad1Type14[BIQUAD14BANDCOUNT];
+		; WORD biquad1XoverType2[BIQUAD2BANDCOUNT], biquad1XoverType9[BIQUAD9BANDCOUNT], biquad1XoverType7[BIQUAD7BANDCOUNT], biquad1XoverType6[BIQUAD6BANDCOUNT], biquad1XoverType15[BIQUAD15BANDCOUNT], biquad1XoverType14[BIQUAD14BANDCOUNT];
+		; DWORD biquad1RawFrequency2[BIQUAD2BANDCOUNT], biquad1RawFrequency9[BIQUAD9BANDCOUNT], biquad1RawFrequency7[BIQUAD7BANDCOUNT], biquad1RawFrequency6[BIQUAD6BANDCOUNT], biquad1RawFrequency15[BIQUAD15BANDCOUNT], biquad1RawFrequency14[BIQUAD14BANDCOUNT];
+		; 
+		; BiquadParameters biquad1ParamAddr2 = { biquad1Parameters2, biquad1Type2, biquad1XoverType2, biquad1RawFrequency2, BIQUAD2BANDCOUNT };
+		; BiquadParameters biquad1ParamAddr9 = { biquad1Parameters9, biquad1Type9, biquad1XoverType9, biquad1RawFrequency9, BIQUAD9BANDCOUNT };
+		; BiquadParameters biquad1ParamAddr7 = { biquad1Parameters7, biquad1Type7, biquad1XoverType7, biquad1RawFrequency7, BIQUAD7BANDCOUNT };
+		; BiquadParameters biquad1ParamAddr6 = { biquad1Parameters6, biquad1Type6, biquad1XoverType6, biquad1RawFrequency6, BIQUAD6BANDCOUNT };
+		; BiquadParameters biquad1ParamAddr15 = { biquad1Parameters15, biquad1Type15, biquad1XoverType15, biquad1RawFrequency15, BIQUAD15BANDCOUNT };
+		; BiquadParameters biquad1ParamAddr14 = { biquad1Parameters14, biquad1Type14, biquad1XoverType14, biquad1RawFrequency14, BIQUAD14BANDCOUNT };
+		; #endif	// _SKIP_DDD_NRPN_CTRL
+		; 
+		; WORD dsp1pcs[17];
+		; 
+		; WORD dsp1InitAndRoute(void)
+		; {
+		; 	WORD dspId;
+		; 
+		; 	dspId = _MixPA_Init();
+00001	D6C8		LCALL	__MixPA_Init$$
+	0000 RE
+00003	D3C8		STXS R0,BP-1
+	FFFF 
+		; 
+		; 	if ( dspId == -1 ) return 0;
+00005	8700 		LW	R7,R0
+00006	D749		CPI R7,-1
+	FFFF 
+00008	E303 		JNZ L18
+00009	0000 		LI R0,0
+0000A	D0CE		LJMP L17
+	01C9 R
+		
+0000C		L18
+		; 
+		; #ifdef _customPreInitFunction1
+		; customPreInitFunction1( dspId );// Do all your custom pre initialization code into this function
+		; #endif
+		; 
+		; 	// Process #1: Gain
+		; 	dsp1pcs[1] = _MixPA_Gain_Allocate( dspId );
+0000C	D2CC		LXS	R4,BP-1
+	FFFF 
+0000E	D6C8		LCALL	__MixPA_Gain_Allocate$R4$
+	0000 RE
+00010	D148		LI	R1,_dsp1pcs
+	00C0 R
+00012	C891 		STX	R0,DP0+R1+1
+		; 	_MixPA_SetProcIN( dspId, GAIN_SAMPLE_IN|dsp1pcs[1], PCS_DSP_IN | 0 );
+00013	0700 		LI	R7,0
+00014	8100 		LW	R1,R0
+00015	D2CC		LXS	R4,BP-1
+	FFFF 
+00017	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, GAIN_SAMPLE_OUT|dsp1pcs[1], PCS_NODE | 0 );
+00019	D748		LI	R7,-32768
+	8000 
+0001B	D148		LI	R1,_dsp1pcs
+	00C0 R
+0001D	C191 		LX	R1,DP0+R1+1
+0001E	2180 		ORI	R1,128
+0001F	D2CC		LXS	R4,BP-1
+	FFFF 
+00021	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #13: Gain
+		; 	dsp1pcs[13] = _MixPA_Gain_Allocate( dspId );
+00023	D2CC		LXS	R4,BP-1
+	FFFF 
+00025	D6C8		LCALL	__MixPA_Gain_Allocate$R4$
+	0000 RE
+00027	D148		LI	R1,_dsp1pcs
+	00C0 R
+00029	C89D 		STX	R0,DP0+R1+13
+		; 	_MixPA_SetProcIN( dspId, GAIN_SAMPLE_IN|dsp1pcs[13], PCS_DSP_IN | 1 );
+0002A	0701 		LI	R7,1
+0002B	8100 		LW	R1,R0
+0002C	D2CC		LXS	R4,BP-1
+	FFFF 
+0002E	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, GAIN_SAMPLE_OUT|dsp1pcs[13], PCS_NODE | 1 );
+00030	D748		LI	R7,-32767
+	8001 
+00032	D148		LI	R1,_dsp1pcs
+	00C0 R
+00034	C19D 		LX	R1,DP0+R1+13
+00035	2180 		ORI	R1,128
+00036	D2CC		LXS	R4,BP-1
+	FFFF 
+00038	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #2: Biquad
+		; 	dsp1pcs[2] = _MixPA_Biquad_Allocate( dspId, BIQUAD2BANDCOUNT );
+0003A	0106 		LI	R1,6
+0003B	D2CC		LXS	R4,BP-1
+	FFFF 
+0003D	D6C8		LCALL	__MixPA_Biquad_Allocate$R4R1$
+	0000 RE
+0003F	D148		LI	R1,_dsp1pcs
+	00C0 R
+00041	C892 		STX	R0,DP0+R1+2
+		; 	_MixPA_SetProcIN( dspId, BIQUAD_SAMPLE_IN|dsp1pcs[2], PCS_NODE | 0 );
+00042	D748		LI	R7,-32768
+	8000 
+00044	8100 		LW	R1,R0
+00045	D2CC		LXS	R4,BP-1
+	FFFF 
+00047	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, BIQUAD_SAMPLE_OUT|dsp1pcs[2], PCS_NODE | 2 );
+00049	D748		LI	R7,-32766
+	8002 
+0004B	D148		LI	R1,_dsp1pcs
+	00C0 R
+0004D	C192 		LX	R1,DP0+R1+2
+0004E	2180 		ORI	R1,128
+0004F	D2CC		LXS	R4,BP-1
+	FFFF 
+00051	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #9: Biquad
+		; 	dsp1pcs[9] = _MixPA_Biquad_Allocate( dspId, BIQUAD9BANDCOUNT );
+00053	0106 		LI	R1,6
+00054	D2CC		LXS	R4,BP-1
+	FFFF 
+00056	D6C8		LCALL	__MixPA_Biquad_Allocate$R4R1$
+	0000 RE
+00058	D148		LI	R1,_dsp1pcs
+	00C0 R
+0005A	C899 		STX	R0,DP0+R1+9
+		; 	_MixPA_SetProcIN( dspId, BIQUAD_SAMPLE_IN|dsp1pcs[9], PCS_NODE | 1 );
+0005B	D748		LI	R7,-32767
+	8001 
+0005D	8100 		LW	R1,R0
+0005E	D2CC		LXS	R4,BP-1
+	FFFF 
+00060	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, BIQUAD_SAMPLE_OUT|dsp1pcs[9], PCS_NODE | 3 );
+00062	D748		LI	R7,-32765
+	8003 
+00064	D148		LI	R1,_dsp1pcs
+	00C0 R
+00066	C199 		LX	R1,DP0+R1+9
+00067	2180 		ORI	R1,128
+00068	D2CC		LXS	R4,BP-1
+	FFFF 
+0006A	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #4: LevelDetect
+		; 	dsp1pcs[4] = _MixPA_LevelDetect_Allocate( dspId );
+0006C	D2CC		LXS	R4,BP-1
+	FFFF 
+0006E	D6C8		LCALL	__MixPA_LevelDetect_Allocate$R4$
+	0000 RE
+00070	D148		LI	R1,_dsp1pcs
+	00C0 R
+00072	C894 		STX	R0,DP0+R1+4
+		; 	_MixPA_SetProcIN( dspId, LEVELDETECT_SAMPLE_IN|dsp1pcs[4], PCS_NODE | 2 );
+00073	D748		LI	R7,-32766
+	8002 
+00075	8100 		LW	R1,R0
+00076	D14C		ORI	R1,768
+	0300 
+00078	D2CC		LXS	R4,BP-1
+	FFFF 
+0007A	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #5: Compressor
+		; 	dsp1pcs[5] = _MixPA_Compressor_Allocate( dspId );
+0007C	D2CC		LXS	R4,BP-1
+	FFFF 
+0007E	D6C8		LCALL	__MixPA_Compressor_Allocate$R4$
+	0000 RE
+00080	D148		LI	R1,_dsp1pcs
+	00C0 R
+00082	C895 		STX	R0,DP0+R1+5
+		; 	_MixPA_SetProcIN( dspId, COMPRESSOR_SAMPLE_IN|dsp1pcs[5], PCS_NODE | 2 );
+00083	D748		LI	R7,-32766
+	8002 
+00085	8100 		LW	R1,R0
+00086	D2CC		LXS	R4,BP-1
+	FFFF 
+00088	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, COMPRESSOR_SAMPLE_OUT|dsp1pcs[5], PCS_NODE | 5 );
+0008A	D748		LI	R7,-32763
+	8005 
+0008C	D148		LI	R1,_dsp1pcs
+	00C0 R
+0008E	C195 		LX	R1,DP0+R1+5
+0008F	2180 		ORI	R1,128
+00090	D2CC		LXS	R4,BP-1
+	FFFF 
+00092	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 	_MixPA_Compressor_ConnectLevel( dspId, dsp1pcs[5], dsp1pcs[4] );
+00094	D148		LI	R1,_dsp1pcs
+	00C0 R
+00096	C794 		LX	R7,DP0+R1+4
+00097	C295 		LX	R2,DP0+R1+5
+00098	D2CC		LXS	R4,BP-1
+	FFFF 
+0009A	8107 		LW	R1,R7
+0009B	D6C8		LCALL	__MixPA_Compressor_ConnectLevel$R4R2R1$
+	0000 RE
+		; 
+		; 	// Process #11: LevelDetect
+		; 	dsp1pcs[11] = _MixPA_LevelDetect_Allocate( dspId );
+0009D	D2CC		LXS	R4,BP-1
+	FFFF 
+0009F	D6C8		LCALL	__MixPA_LevelDetect_Allocate$R4$
+	0000 RE
+000A1	D148		LI	R1,_dsp1pcs
+	00C0 R
+000A3	C89B 		STX	R0,DP0+R1+11
+		; 	_MixPA_SetProcIN( dspId, LEVELDETECT_SAMPLE_IN|dsp1pcs[11], PCS_NODE | 3 );
+000A4	D748		LI	R7,-32765
+	8003 
+000A6	8100 		LW	R1,R0
+000A7	D14C		ORI	R1,768
+	0300 
+000A9	D2CC		LXS	R4,BP-1
+	FFFF 
+000AB	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #8: Delay
+		; 	dsp1pcs[8] = _MixPA_Delay_Allocate( dspId );
+000AD	D2CC		LXS	R4,BP-1
+	FFFF 
+000AF	D6C8		LCALL	__MixPA_Delay_Allocate$R4$
+	0000 RE
+000B1	D148		LI	R1,_dsp1pcs
+	00C0 R
+000B3	C898 		STX	R0,DP0+R1+8
+		; 	_MixPA_SetProcIN( dspId, DELAY_SAMPLE_IN|dsp1pcs[8], PCS_NODE | 5 );
+000B4	D748		LI	R7,-32763
+	8005 
+000B6	8100 		LW	R1,R0
+000B7	D14C		ORI	R1,512
+	0200 
+000B9	D2CC		LXS	R4,BP-1
+	FFFF 
+000BB	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, DELAY_SAMPLE_OUT|dsp1pcs[8], PCS_NODE | 7 );
+000BD	D748		LI	R7,-32761
+	8007 
+000BF	D148		LI	R1,_dsp1pcs
+	00C0 R
+000C1	C198 		LX	R1,DP0+R1+8
+000C2	D14C		ORI	R1,640
+	0280 
+000C4	D2CC		LXS	R4,BP-1
+	FFFF 
+000C6	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 	_MixPA_Delay_SetStartAddr( dspId, dsp1pcs[8], MEMADDR_DSP01_PCS07PAR02 );
+000C8	0000 		LI	R0,0
+000C9	D748		LI R7,2272
+	08E0 
+000CB	C74D 		PUSH	R7
+000CC	D148		LI	R1,_dsp1pcs
+	00C0 R
+000CE	C198 		LX	R1,DP0+R1+8
+000CF	D2CC		LXS	R4,BP-1
+	FFFF 
+000D1	C24F 		POP	R2
+000D2	D6C8		LCALL	__MixPA_Delay_SetStartAddr$R4R1R2R0$
+	0000 RE
+		; 
+		; 	// Process #12: Compressor
+		; 	dsp1pcs[12] = _MixPA_Compressor_Allocate( dspId );
+000D4	D2CC		LXS	R4,BP-1
+	FFFF 
+000D6	D6C8		LCALL	__MixPA_Compressor_Allocate$R4$
+	0000 RE
+000D8	D148		LI	R1,_dsp1pcs
+	00C0 R
+000DA	C89C 		STX	R0,DP0+R1+12
+		; 	_MixPA_SetProcIN( dspId, COMPRESSOR_SAMPLE_IN|dsp1pcs[12], PCS_NODE | 3 );
+000DB	D748		LI	R7,-32765
+	8003 
+000DD	8100 		LW	R1,R0
+000DE	D2CC		LXS	R4,BP-1
+	FFFF 
+000E0	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, COMPRESSOR_SAMPLE_OUT|dsp1pcs[12], PCS_NODE | 8 );
+000E2	D748		LI	R7,-32760
+	8008 
+000E4	D148		LI	R1,_dsp1pcs
+	00C0 R
+000E6	C19C 		LX	R1,DP0+R1+12
+000E7	2180 		ORI	R1,128
+000E8	D2CC		LXS	R4,BP-1
+	FFFF 
+000EA	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 	_MixPA_Compressor_ConnectLevel( dspId, dsp1pcs[12], dsp1pcs[11] );
+000EC	D148		LI	R1,_dsp1pcs
+	00C0 R
+000EE	C79B 		LX	R7,DP0+R1+11
+000EF	C29C 		LX	R2,DP0+R1+12
+000F0	D2CC		LXS	R4,BP-1
+	FFFF 
+000F2	8107 		LW	R1,R7
+000F3	D6C8		LCALL	__MixPA_Compressor_ConnectLevel$R4R2R1$
+	0000 RE
+		; 
+		; 	// Process #3: Delay
+		; 	dsp1pcs[3] = _MixPA_Delay_Allocate( dspId );
+000F5	D2CC		LXS	R4,BP-1
+	FFFF 
+000F7	D6C8		LCALL	__MixPA_Delay_Allocate$R4$
+	0000 RE
+000F9	D148		LI	R1,_dsp1pcs
+	00C0 R
+000FB	C893 		STX	R0,DP0+R1+3
+		; 	_MixPA_SetProcIN( dspId, DELAY_SAMPLE_IN|dsp1pcs[3], PCS_NODE | 5 );
+000FC	D748		LI	R7,-32763
+	8005 
+000FE	8100 		LW	R1,R0
+000FF	D14C		ORI	R1,512
+	0200 
+00101	D2CC		LXS	R4,BP-1
+	FFFF 
+00103	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, DELAY_SAMPLE_OUT|dsp1pcs[3], PCS_NODE | 9 );
+00105	D748		LI	R7,-32759
+	8009 
+00107	D148		LI	R1,_dsp1pcs
+	00C0 R
+00109	C193 		LX	R1,DP0+R1+3
+0010A	D14C		ORI	R1,640
+	0280 
+0010C	D2CC		LXS	R4,BP-1
+	FFFF 
+0010E	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 	_MixPA_Delay_SetStartAddr( dspId, dsp1pcs[3], MEMADDR_DSP01_PCS09PAR02 );
+00110	0030 		LI	R0,48
+00111	D748		LI R7,2272
+	08E0 
+00113	C74D 		PUSH	R7
+00114	D148		LI	R1,_dsp1pcs
+	00C0 R
+00116	C193 		LX	R1,DP0+R1+3
+00117	D2CC		LXS	R4,BP-1
+	FFFF 
+00119	C24F 		POP	R2
+0011A	D6C8		LCALL	__MixPA_Delay_SetStartAddr$R4R1R2R0$
+	0000 RE
+		; 
+		; 	// Process #16: Delay
+		; 	dsp1pcs[16] = _MixPA_Delay_Allocate( dspId );
+0011C	D2CC		LXS	R4,BP-1
+	FFFF 
+0011E	D6C8		LCALL	__MixPA_Delay_Allocate$R4$
+	0000 RE
+00120	F890		STXA	R0,DP0,_dsp1pcs+16
+	00D0 R
+		; 	_MixPA_SetProcIN( dspId, DELAY_SAMPLE_IN|dsp1pcs[16], PCS_NODE | 8 );
+00122	D748		LI	R7,-32760
+	8008 
+00124	8100 		LW	R1,R0
+00125	D14C		ORI	R1,512
+	0200 
+00127	D2CC		LXS	R4,BP-1
+	FFFF 
+00129	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, DELAY_SAMPLE_OUT|dsp1pcs[16], PCS_NODE | 10 );
+0012B	D748		LI	R7,-32758
+	800A 
+0012D	F980		LXA	R1,DP0,_dsp1pcs+16
+	00D0 R
+0012F	D14C		ORI	R1,640
+	0280 
+00131	D2CC		LXS	R4,BP-1
+	FFFF 
+00133	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 	_MixPA_Delay_SetStartAddr( dspId, dsp1pcs[16], MEMADDR_DSP01_PCS0aPAR02 );
+00135	0060 		LI	R0,96
+00136	D748		LI R7,2272
+	08E0 
+00138	C74D 		PUSH	R7
+00139	F980		LXA	R1,DP0,_dsp1pcs+16
+	00D0 R
+0013B	D2CC		LXS	R4,BP-1
+	FFFF 
+0013D	C24F 		POP	R2
+0013E	D6C8		LCALL	__MixPA_Delay_SetStartAddr$R4R1R2R0$
+	0000 RE
+		; 
+		; 	// Process #10: Delay
+		; 	dsp1pcs[10] = _MixPA_Delay_Allocate( dspId );
+00140	D2CC		LXS	R4,BP-1
+	FFFF 
+00142	D6C8		LCALL	__MixPA_Delay_Allocate$R4$
+	0000 RE
+00144	D148		LI	R1,_dsp1pcs
+	00C0 R
+00146	C89A 		STX	R0,DP0+R1+10
+		; 	_MixPA_SetProcIN( dspId, DELAY_SAMPLE_IN|dsp1pcs[10], PCS_NODE | 8 );
+00147	D748		LI	R7,-32760
+	8008 
+00149	8100 		LW	R1,R0
+0014A	D14C		ORI	R1,512
+	0200 
+0014C	D2CC		LXS	R4,BP-1
+	FFFF 
+0014E	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, DELAY_SAMPLE_OUT|dsp1pcs[10], PCS_NODE | 11 );
+00150	D748		LI	R7,-32757
+	800B 
+00152	D148		LI	R1,_dsp1pcs
+	00C0 R
+00154	C19A 		LX	R1,DP0+R1+10
+00155	D14C		ORI	R1,640
+	0280 
+00157	D2CC		LXS	R4,BP-1
+	FFFF 
+00159	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 	_MixPA_Delay_SetStartAddr( dspId, dsp1pcs[10], MEMADDR_DSP01_PCS0bPAR02 );
+0015B	0090 		LI	R0,144
+0015C	D748		LI R7,2272
+	08E0 
+0015E	C74D 		PUSH	R7
+0015F	D148		LI	R1,_dsp1pcs
+	00C0 R
+00161	C19A 		LX	R1,DP0+R1+10
+00162	D2CC		LXS	R4,BP-1
+	FFFF 
+00164	C24F 		POP	R2
+00165	D6C8		LCALL	__MixPA_Delay_SetStartAddr$R4R1R2R0$
+	0000 RE
+		; 
+		; 	// Process #7: Biquad
+		; 	dsp1pcs[7] = _MixPA_Biquad_Allocate( dspId, BIQUAD7BANDCOUNT );
+00167	0101 		LI	R1,1
+00168	D2CC		LXS	R4,BP-1
+	FFFF 
+0016A	D6C8		LCALL	__MixPA_Biquad_Allocate$R4R1$
+	0000 RE
+0016C	D148		LI	R1,_dsp1pcs
+	00C0 R
+0016E	C897 		STX	R0,DP0+R1+7
+		; 	_MixPA_SetProcIN( dspId, BIQUAD_SAMPLE_IN|dsp1pcs[7], PCS_NODE | 7 );
+0016F	D748		LI	R7,-32761
+	8007 
+00171	8100 		LW	R1,R0
+00172	D2CC		LXS	R4,BP-1
+	FFFF 
+00174	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, BIQUAD_SAMPLE_OUT|dsp1pcs[7], PCS_DSP_OUT | 1 );
+00176	0701 		LI	R7,1
+00177	D148		LI	R1,_dsp1pcs
+	00C0 R
+00179	C197 		LX	R1,DP0+R1+7
+0017A	2180 		ORI	R1,128
+0017B	D2CC		LXS	R4,BP-1
+	FFFF 
+0017D	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #6: Biquad
+		; 	dsp1pcs[6] = _MixPA_Biquad_Allocate( dspId, BIQUAD6BANDCOUNT );
+0017F	0101 		LI	R1,1
+00180	D2CC		LXS	R4,BP-1
+	FFFF 
+00182	D6C8		LCALL	__MixPA_Biquad_Allocate$R4R1$
+	0000 RE
+00184	D148		LI	R1,_dsp1pcs
+	00C0 R
+00186	C896 		STX	R0,DP0+R1+6
+		; 	_MixPA_SetProcIN( dspId, BIQUAD_SAMPLE_IN|dsp1pcs[6], PCS_NODE | 9 );
+00187	D748		LI	R7,-32759
+	8009 
+00189	8100 		LW	R1,R0
+0018A	D2CC		LXS	R4,BP-1
+	FFFF 
+0018C	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, BIQUAD_SAMPLE_OUT|dsp1pcs[6], PCS_DSP_OUT | 0 );
+0018E	0700 		LI	R7,0
+0018F	D148		LI	R1,_dsp1pcs
+	00C0 R
+00191	C196 		LX	R1,DP0+R1+6
+00192	2180 		ORI	R1,128
+00193	D2CC		LXS	R4,BP-1
+	FFFF 
+00195	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #15: Biquad
+		; 	dsp1pcs[15] = _MixPA_Biquad_Allocate( dspId, BIQUAD15BANDCOUNT );
+00197	0101 		LI	R1,1
+00198	D2CC		LXS	R4,BP-1
+	FFFF 
+0019A	D6C8		LCALL	__MixPA_Biquad_Allocate$R4R1$
+	0000 RE
+0019C	D148		LI	R1,_dsp1pcs
+	00C0 R
+0019E	C89F 		STX	R0,DP0+R1+15
+		; 	_MixPA_SetProcIN( dspId, BIQUAD_SAMPLE_IN|dsp1pcs[15], PCS_NODE | 10 );
+0019F	D748		LI	R7,-32758
+	800A 
+001A1	8100 		LW	R1,R0
+001A2	D2CC		LXS	R4,BP-1
+	FFFF 
+001A4	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, BIQUAD_SAMPLE_OUT|dsp1pcs[15], PCS_DSP_OUT | 3 );
+001A6	0703 		LI	R7,3
+001A7	D148		LI	R1,_dsp1pcs
+	00C0 R
+001A9	C19F 		LX	R1,DP0+R1+15
+001AA	2180 		ORI	R1,128
+001AB	D2CC		LXS	R4,BP-1
+	FFFF 
+001AD	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; 	// Process #14: Biquad
+		; 	dsp1pcs[14] = _MixPA_Biquad_Allocate( dspId, BIQUAD14BANDCOUNT );
+001AF	0101 		LI	R1,1
+001B0	D2CC		LXS	R4,BP-1
+	FFFF 
+001B2	D6C8		LCALL	__MixPA_Biquad_Allocate$R4R1$
+	0000 RE
+001B4	D148		LI	R1,_dsp1pcs
+	00C0 R
+001B6	C89E 		STX	R0,DP0+R1+14
+		; 	_MixPA_SetProcIN( dspId, BIQUAD_SAMPLE_IN|dsp1pcs[14], PCS_NODE | 11 );
+001B7	D748		LI	R7,-32757
+	800B 
+001B9	8100 		LW	R1,R0
+001BA	D2CC		LXS	R4,BP-1
+	FFFF 
+001BC	D6C8		LCALL	__MixPA_SetProcIN$R4R1R7$
+	0000 RE
+		; 	_MixPA_SetProcOUT( dspId, BIQUAD_SAMPLE_OUT|dsp1pcs[14], PCS_DSP_OUT | 2 );
+001BE	0702 		LI	R7,2
+001BF	D148		LI	R1,_dsp1pcs
+	00C0 R
+001C1	C19E 		LX	R1,DP0+R1+14
+001C2	2180 		ORI	R1,128
+001C3	D2CC		LXS	R4,BP-1
+	FFFF 
+001C5	D6C8		LCALL	__MixPA_SetProcOUT$R4R1R7$
+	0000 RE
+		; 
+		; #ifdef _customPostInitFunction1
+		; customPostInitFunction1( dspId );// Do all your custom post initialization code into this function
+		; #endif
+		; 
+		; 	return( dspId );
+001C7	D2C8		LXS R0,BP-1
+	FFFF 
+		
+001C9		L17
+001C9	D5C8 		XRET 0
+001CA	----
+001CA			.area text(ROM,REL,CON)
+			PUBLIC _nrpn1List
+001CA	----
+00000			.area const(ROM,REL,CON)
+00000	0100 	_nrpn1List	DW	256
+00001	002F 		DW	47
+00002	0101 		DW	257
+00003	0030 		DW	48
+00004	0200 		DW	512
+00005	0000 		DW	0
+00006	0201 		DW	513
+00007	0001 		DW	1
+00008	0202 		DW	514
+00009	0002 		DW	2
+0000A	0300 		DW	768
+0000B	001F 		DW	31
+0000C	0301 		DW	769
+0000D	0020 		DW	32
+0000E	0302 		DW	770
+0000F	0021 		DW	33
+00010	0303 		DW	771
+00011	0022 		DW	34
+00012	0400 		DW	1024
+00013	0033 		DW	51
+00014	0401 		DW	1025
+00015	0034 		DW	52
+00016	0500 		DW	1280
+00017	0019 		DW	25
+00018	0501 		DW	1281
+00019	001A 		DW	26
+0001A	0502 		DW	1282
+0001B	001B 		DW	27
+0001C	0503 		DW	1283
+0001D	001C 		DW	28
+0001E	0504 		DW	1284
+0001F	001D 		DW	29
+00020	0505 		DW	1285
+00021	001E 		DW	30
+00022	0600 		DW	1536
+00023	0000 		DW	0
+00024	0601 		DW	1537
+00025	0001 		DW	1
+00026	0602 		DW	1538
+00027	0002 		DW	2
+00028	0700 		DW	1792
+00029	0000 		DW	0
+0002A	0701 		DW	1793
+0002B	0001 		DW	1
+0002C	0702 		DW	1794
+0002D	0002 		DW	2
+0002E	0800 		DW	2048
+0002F	001F 		DW	31
+00030	0801 		DW	2049
+00031	0020 		DW	32
+00032	0802 		DW	2050
+00033	0021 		DW	33
+00034	0803 		DW	2051
+00035	0022 		DW	34
+00036	0900 		DW	2304
+00037	0000 		DW	0
+00038	0901 		DW	2305
+00039	0001 		DW	1
+0003A	0902 		DW	2306
+0003B	0002 		DW	2
+0003C	0A00 		DW	2560
+0003D	001F 		DW	31
+0003E	0A01 		DW	2561
+0003F	0020 		DW	32
+00040	0A02 		DW	2562
+00041	0021 		DW	33
+00042	0A03 		DW	2563
+00043	0022 		DW	34
+00044	0B00 		DW	2816
+00045	0033 		DW	51
+00046	0B01 		DW	2817
+00047	0034 		DW	52
+00048	0C00 		DW	3072
+00049	0019 		DW	25
+0004A	0C01 		DW	3073
+0004B	001A 		DW	26
+0004C	0C02 		DW	3074
+0004D	001B 		DW	27
+0004E	0C03 		DW	3075
+0004F	001C 		DW	28
+00050	0C04 		DW	3076
+00051	001D 		DW	29
+00052	0C05 		DW	3077
+00053	001E 		DW	30
+00054	0D00 		DW	3328
+00055	002F 		DW	47
+00056	0D01 		DW	3329
+00057	0030 		DW	48
+00058	0E00 		DW	3584
+00059	0000 		DW	0
+0005A	0E01 		DW	3585
+0005B	0001 		DW	1
+0005C	0E02 		DW	3586
+0005D	0002 		DW	2
+0005E	0F00 		DW	3840
+0005F	0000 		DW	0
+00060	0F01 		DW	3841
+00061	0001 		DW	1
+00062	0F02 		DW	3842
+00063	0002 		DW	2
+00064	1000 		DW	4096
+00065	001F 		DW	31
+00066	1001 		DW	4097
+00067	0020 		DW	32
+00068	1002 		DW	4098
+00069	0021 		DW	33
+0006A	1003 		DW	4099
+0006B	0022 		DW	34
+			PUBLIC _nrpn1BiquadTable
+0006C	0203 	_nrpn1BiquadTable	DW	515
+0006D	4003 		DW	16387
+0006E	0000 R		DW	_biquad1ParamAddr2
+0006F	0222 		DW	546
+00070	4004 		DW	16388
+00071	0000 R		DW	_biquad1ParamAddr2
+00072	0241 		DW	577
+00073	4005 		DW	16389
+00074	0000 R		DW	_biquad1ParamAddr2
+00075	0260 		DW	608
+00076	4006 		DW	16390
+00077	0000 R		DW	_biquad1ParamAddr2
+00078	0603 		DW	1539
+00079	4003 		DW	16387
+0007A	0012 R		DW	_biquad1ParamAddr6
+0007B	0622 		DW	1570
+0007C	4004 		DW	16388
+0007D	0012 R		DW	_biquad1ParamAddr6
+0007E	0641 		DW	1601
+0007F	4005 		DW	16389
+00080	0012 R		DW	_biquad1ParamAddr6
+00081	0660 		DW	1632
+00082	4006 		DW	16390
+00083	0012 R		DW	_biquad1ParamAddr6
+00084	0703 		DW	1795
+00085	4003 		DW	16387
+00086	000C R		DW	_biquad1ParamAddr7
+00087	0722 		DW	1826
+00088	4004 		DW	16388
+00089	000C R		DW	_biquad1ParamAddr7
+0008A	0741 		DW	1857
+0008B	4005 		DW	16389
+0008C	000C R		DW	_biquad1ParamAddr7
+0008D	0760 		DW	1888
+0008E	4006 		DW	16390
+0008F	000C R		DW	_biquad1ParamAddr7
+00090	0903 		DW	2307
+00091	4003 		DW	16387
+00092	0006 R		DW	_biquad1ParamAddr9
+00093	0922 		DW	2338
+00094	4004 		DW	16388
+00095	0006 R		DW	_biquad1ParamAddr9
+00096	0941 		DW	2369
+00097	4005 		DW	16389
+00098	0006 R		DW	_biquad1ParamAddr9
+00099	0960 		DW	2400
+0009A	4006 		DW	16390
+0009B	0006 R		DW	_biquad1ParamAddr9
+0009C	0E03 		DW	3587
+0009D	4003 		DW	16387
+0009E	001E R		DW	_biquad1ParamAddr14
+0009F	0E22 		DW	3618
+000A0	4004 		DW	16388
+000A1	001E R		DW	_biquad1ParamAddr14
+000A2	0E41 		DW	3649
+000A3	4005 		DW	16389
+000A4	001E R		DW	_biquad1ParamAddr14
+000A5	0E60 		DW	3680
+000A6	4006 		DW	16390
+000A7	001E R		DW	_biquad1ParamAddr14
+000A8	0F03 		DW	3843
+000A9	4003 		DW	16387
+000AA	0018 R		DW	_biquad1ParamAddr15
+000AB	0F22 		DW	3874
+000AC	4004 		DW	16388
+000AD	0018 R		DW	_biquad1ParamAddr15
+000AE	0F41 		DW	3905
+000AF	4005 		DW	16389
+000B0	0018 R		DW	_biquad1ParamAddr15
+000B1	0F60 		DW	3936
+000B2	4006 		DW	16390
+000B3	0018 R		DW	_biquad1ParamAddr15
+			PUBLIC _dsp1NrpnHandler
+000B4	----
+001CA			.area text(ROM,REL,CON)
+001CA	----
+001CA			.area text(ROM,REL,CON)
+001CA	----
+000B4			.area const(ROM,REL,CON)
+000B4	0335 R	L132 DW L115
+000B5	0344 R	 DW L116
+000B6	034E R	 DW L117
+000B7	0359 R	 DW L118
+000B8	0364 R	 DW L119
+000B9	036F R	 DW L120
+000BA	02F4 R	 DW L109
+000BB	02FE R	 DW L110
+000BC	030A R	 DW L111
+000BD	0315 R	 DW L112
+000BE	03F9 R	 DW L107
+000BF	03F9 R	 DW L107
+000C0	03F9 R	 DW L107
+000C1	03F9 R	 DW L107
+000C2	03F9 R	 DW L107
+000C3	03F9 R	 DW L107
+000C4	03F9 R	 DW L107
+000C5	03F9 R	 DW L107
+000C6	03F9 R	 DW L107
+000C7	03F9 R	 DW L107
+000C8	03F9 R	 DW L107
+000C9	03F9 R	 DW L107
+000CA	0379 R	 DW L121
+000CB	0383 R	 DW L122
+000CC	03F9 R	 DW L107
+000CD	03F9 R	 DW L107
+000CE	031F R	 DW L113
+000CF	032A R	 DW L114
+000D0	----
+001CA			.area text(ROM,REL,CON)
+		;      theBiquad -> BP-11
+		; updateCoeffFunc -> BP-10
+		;         dvalue -> BP-6
+		;        val8bit -> BP-4
+		;     functionId -> BP-3
+		;          index -> BP-2
+		;              i -> BP-1
+		;         format -> BP+7
+		;          value -> BP+5
+		;      processId -> BP+4
+		;          dspId -> BP+3
+		;           nrpn -> BP+2
+001CA		_dsp1NrpnHandler
+001CA	C04C		SXSP  14
+	000E 
+		; }
+		; 
+		; 
+		; #ifndef	_SKIP_DDD_NRPN_CTRL
+		; 
+		; const WORD nrpn1List[NUMBEROFCOMMAND1][2]=
+		; {
+		; 	{ 0x0100, 0x002F }, // _MixPA_Gain_Value
+		; 	{ 0x0101, 0x0030 }, // _MixPA_Gain_Phase
+		; 	{ 0x0200, 0x0000 }, // _MixPA_Biquad_OnOff
+		; 	{ 0x0201, 0x0001 }, // _MixPA_Biquad_InGainPhase
+		; 	{ 0x0202, 0x0002 }, // _MixPA_Biquad_InGainValue
+		; 	{ 0x0300, 0x001F }, // _MixPA_Delay_OnOff
+		; 	{ 0x0301, 0x0020 }, // _MixPA_Delay_SetTime
+		; 	{ 0x0302, 0x0021 }, // _MixPA_Delay_OutGainValue
+		; 	{ 0x0303, 0x0022 }, // _MixPA_Delay_OutGainPhase
+		; 	{ 0x0400, 0x0033 }, // _MixPA_LevelDetect_Attack
+		; 	{ 0x0401, 0x0034 }, // _MixPA_LevelDetect_Release
+		; 	{ 0x0500, 0x0019 }, // _MixPA_Compressor_GetGainReduction
+		; 	{ 0x0501, 0x001A }, // _MixPA_Compressor_OnOff
+		; 	{ 0x0502, 0x001B }, // _MixPA_Compressor_Threshold
+		; 	{ 0x0503, 0x001C }, // _MixPA_Compressor_Ratio
+		; 	{ 0x0504, 0x001D }, // _MixPA_Compressor_Boost
+		; 	{ 0x0505, 0x001E }, // _MixPA_Compressor_BoostPhase
+		; 	{ 0x0600, 0x0000 }, // _MixPA_Biquad_OnOff
+		; 	{ 0x0601, 0x0001 }, // _MixPA_Biquad_InGainPhase
+		; 	{ 0x0602, 0x0002 }, // _MixPA_Biquad_InGainValue
+		; 	{ 0x0700, 0x0000 }, // _MixPA_Biquad_OnOff
+		; 	{ 0x0701, 0x0001 }, // _MixPA_Biquad_InGainPhase
+		; 	{ 0x0702, 0x0002 }, // _MixPA_Biquad_InGainValue
+		; 	{ 0x0800, 0x001F }, // _MixPA_Delay_OnOff
+		; 	{ 0x0801, 0x0020 }, // _MixPA_Delay_SetTime
+		; 	{ 0x0802, 0x0021 }, // _MixPA_Delay_OutGainValue
+		; 	{ 0x0803, 0x0022 }, // _MixPA_Delay_OutGainPhase
+		; 	{ 0x0900, 0x0000 }, // _MixPA_Biquad_OnOff
+		; 	{ 0x0901, 0x0001 }, // _MixPA_Biquad_InGainPhase
+		; 	{ 0x0902, 0x0002 }, // _MixPA_Biquad_InGainValue
+		; 	{ 0x0A00, 0x001F }, // _MixPA_Delay_OnOff
+		; 	{ 0x0A01, 0x0020 }, // _MixPA_Delay_SetTime
+		; 	{ 0x0A02, 0x0021 }, // _MixPA_Delay_OutGainValue
+		; 	{ 0x0A03, 0x0022 }, // _MixPA_Delay_OutGainPhase
+		; 	{ 0x0B00, 0x0033 }, // _MixPA_LevelDetect_Attack
+		; 	{ 0x0B01, 0x0034 }, // _MixPA_LevelDetect_Release
+		; 	{ 0x0C00, 0x0019 }, // _MixPA_Compressor_GetGainReduction
+		; 	{ 0x0C01, 0x001A }, // _MixPA_Compressor_OnOff
+		; 	{ 0x0C02, 0x001B }, // _MixPA_Compressor_Threshold
+		; 	{ 0x0C03, 0x001C }, // _MixPA_Compressor_Ratio
+		; 	{ 0x0C04, 0x001D }, // _MixPA_Compressor_Boost
+		; 	{ 0x0C05, 0x001E }, // _MixPA_Compressor_BoostPhase
+		; 	{ 0x0D00, 0x002F }, // _MixPA_Gain_Value
+		; 	{ 0x0D01, 0x0030 }, // _MixPA_Gain_Phase
+		; 	{ 0x0E00, 0x0000 }, // _MixPA_Biquad_OnOff
+		; 	{ 0x0E01, 0x0001 }, // _MixPA_Biquad_InGainPhase
+		; 	{ 0x0E02, 0x0002 }, // _MixPA_Biquad_InGainValue
+		; 	{ 0x0F00, 0x0000 }, // _MixPA_Biquad_OnOff
+		; 	{ 0x0F01, 0x0001 }, // _MixPA_Biquad_InGainPhase
+		; 	{ 0x0F02, 0x0002 }, // _MixPA_Biquad_InGainValue
+		; 	{ 0x1000, 0x001F }, // _MixPA_Delay_OnOff
+		; 	{ 0x1001, 0x0020 }, // _MixPA_Delay_SetTime
+		; 	{ 0x1002, 0x0021 }, // _MixPA_Delay_OutGainValue
+		; 	{ 0x1003, 0x0022 } // _MixPA_Delay_OutGainPhase
+		; 
+		; };
+		; 
+		; #define NB_BIQUAD_COMMAND 24
+		; const BiquadParamsTable nrpn1BiquadTable[NB_BIQUAD_COMMAND] = 
+		; {
+		; 	{ 0x0203, 0x4003, &biquad1ParamAddr2 },
+		; 	{ 0x0222, 0x4004, &biquad1ParamAddr2 },
+		; 	{ 0x0241, 0x4005, &biquad1ParamAddr2 },
+		; 	{ 0x0260, 0x4006, &biquad1ParamAddr2 },
+		; 	{ 0x0603, 0x4003, &biquad1ParamAddr6 },
+		; 	{ 0x0622, 0x4004, &biquad1ParamAddr6 },
+		; 	{ 0x0641, 0x4005, &biquad1ParamAddr6 },
+		; 	{ 0x0660, 0x4006, &biquad1ParamAddr6 },
+		; 	{ 0x0703, 0x4003, &biquad1ParamAddr7 },
+		; 	{ 0x0722, 0x4004, &biquad1ParamAddr7 },
+		; 	{ 0x0741, 0x4005, &biquad1ParamAddr7 },
+		; 	{ 0x0760, 0x4006, &biquad1ParamAddr7 },
+		; 	{ 0x0903, 0x4003, &biquad1ParamAddr9 },
+		; 	{ 0x0922, 0x4004, &biquad1ParamAddr9 },
+		; 	{ 0x0941, 0x4005, &biquad1ParamAddr9 },
+		; 	{ 0x0960, 0x4006, &biquad1ParamAddr9 },
+		; 	{ 0x0E03, 0x4003, &biquad1ParamAddr14 },
+		; 	{ 0x0E22, 0x4004, &biquad1ParamAddr14 },
+		; 	{ 0x0E41, 0x4005, &biquad1ParamAddr14 },
+		; 	{ 0x0E60, 0x4006, &biquad1ParamAddr14 },
+		; 	{ 0x0F03, 0x4003, &biquad1ParamAddr15 },
+		; 	{ 0x0F22, 0x4004, &biquad1ParamAddr15 },
+		; 	{ 0x0F41, 0x4005, &biquad1ParamAddr15 },
+		; 	{ 0x0F60, 0x4006, &biquad1ParamAddr15 }
+		; };
+		; 
+		; WORD dsp1NrpnHandler( WORD nrpn, WORD dspId, WORD processId, DWORD value, WORD format )
+		; {
+		; 	
+		; 	WORD i, functionId, index = 0, val8bit;
+001CC	0700 		LI R7,0
+001CD	830D 		LW	R3,BP
+001CE	2B0B 		SBI	R3,11
+001CF	CFB9 		STX	R7,DP0+R3+9
+		; 	DWORD dvalue;
+		; 	BiquadParameters *theBiquad;
+		; 	UpdateCoeffCallback updateCoeffFunc;
+		; 	
+		; 	#ifdef _customPreNrpnFunction1
+		; 	if ( customPreNrpnFunction1( dspId, nrpn, &value, format ) )// Do all your custom pre NRPN code into this function
+		; 		return 1;
+		; 	#endif
+		; 	
+		; 	val8bit = value>>8;
+001D0	0708 		LI R7,8
+001D1	FAE2		DLXS	DR2,BP+5
+	0005 
+001D3	FAF7 		SWAP	DR2
+001D4	F20F 		DSHR	DR2,R7
+			 
+			 
+001D5	CCB7 		STX	R4,DP0+R3+7
+		; 	if ( format == FORMAT_14BIT_PRECISION )
+001D6	1305 		ADI	R3,5
+001D7	C7BD 		LX	R7,DP0+R3+13
+001D8	BF0A 		JRNZ	R7,L75
+		; 		dvalue=(DWORD)value<<(DWORD)13;
+001D9	070D 		LI R7,13
+001DA	FAE2		DLXS	DR2,BP+5
+	0005 
+001DC	FAF7 		SWAP	DR2
+001DD	F22F 		DSHL	DR2,R7
+			 
+			 
+001DE	D3CC		STXS R4,BP-5
+	FFFB 
+001E0	D3CD		STXS R5,BP-6
+	FFFA 
+001E2	7807 		SJMP L76
+		
+001E3		L75
+		; 	else
+		; 		dvalue=value;
+001E3	FBE2		DLXS	DR3,BP+5
+	0005 
+001E5	FBF7 		SWAP	DR3
+001E6	D3CE		STXS R6,BP-5
+	FFFB 
+001E8	D3CF		STXS R7,BP-6
+	FFFA 
+		
+001EA		L76
+		; 	
+		; 	i = dichotomicSearch( _cptr32(nrpn1List), 2, 0, NUMBEROFCOMMAND1, nrpn );
+001EA	F8D0		DLA	DR0,_nrpn1List
+	0000 R
+001EC	D2CD		LXS R5,BP+2
+	0002 
+001EE	7E05 		XPUSH  R5
+001EF	C14C		XPUSHI 54
+	0036 
+001F1	C14C		XPUSHI 0
+	0000 
+001F3	C14C		XPUSHI 2
+	0002 
+001F5	7E00 		XPUSH	R0
+001F6	7E01 		XPUSH	R1
+001F7	D7C8		XCALL _dichotomicSearch
+	0000 RE
+001F9	830D 		LW	R3,BP
+001FA	2B0B 		SBI	R3,11
+001FB	C8BA 		STX	R0,DP0+R3+10
+		; 	
+		; 	if ((i&(1<<15)))
+001FC	8700 		LW	R7,R0
+001FD	D74B		ANI R7,-32768
+	8000 
+001FF	B723 		JRZ	R7,L83
+		; 	{
+		; 		i &= 0x7FFF;
+00200	8700 		LW	R7,R0
+00201	D74B		ANI R7,32767
+	7FFF 
+00203	CFBA 		STX	R7,DP0+R3+10
+		; 		if ( i == NUMBEROFCOMMAND1 ) // higher bound test
+00204	0F36 		CPI R7,54
+00205	E303 		JNZ L79
+		; 			i--;
+00206	2F01 		SBI R7,1
+00207	CFBA 		STX	R7,DP0+R3+10
+00208	780D 		SJMP	L81
+		
+00209		L79
+		; 		else
+		; 		{
+		; 			if ( nrpn < nrpn1List[i][0] )
+00209	830D 		LW	R3,BP
+0020A	2B0B 		SBI	R3,11
+0020B	C1BA 		LX	R1,DP0+R3+10
+0020C	F191 		SHL	R1,1
+0020D	D14A		ADI	R1,_nrpn1List
+	0000 R
+0020F	D790 		LX R7,DP1+R1
+00210	C6BD 		LX	R6,DP0+R3+13
+00211	8E07 		CMP R6,R7
+00212	E003 		JAE L81
+		; 				i--;		
+00213	C7BA 		LX	R7,DP0+R3+10
+00214	2F01 		SBI R7,1
+00215	CFBA 		STX	R7,DP0+R3+10
+		
+00216		L81
+		; 		}
+		
+		; 		if ( !(nrpn1List[i][1] & (1<<14)) )
+00216	830D 		LW	R3,BP
+00217	2B0B 		SBI	R3,11
+00218	C1BA 		LX	R1,DP0+R3+10
+00219	F191 		SHL	R1,1
+0021A	D14A		ADI	R1,_nrpn1List+1
+	0001 R
+0021C	D790 		LX R7,DP1+R1
+0021D	D74B		ANI R7,16384
+	4000 
+0021F	BF03 		JRNZ	R7,L83
+		; 			i=-1;	
+00220	D748		LI R7,-1
+	FFFF 
+00222	CFBA 		STX	R7,DP0+R3+10
+		
+00223		L83
+		; 	}
+		
+		; 	
+		; 	if ( i != -1 )
+00223	830D 		LW	R3,BP
+00224	2B0B 		SBI	R3,11
+00225	C1BA 		LX	R1,DP0+R3+10
+00226	D149		CPI	R1,-1
+	FFFF 
+00228	E214 		JZ L86
+		; 	{
+		; 		index = nrpn - nrpn1List[i][0];
+00229	F191 		SHL	R1,1
+0022A	D14A		ADI	R1,_nrpn1List
+	0000 R
+0022C	D790 		LX R7,DP1+R1
+0022D	C6BD 		LX	R6,DP0+R3+13
+0022E	AE07 		SUB R6,R7
+0022F	CEB9 		STX	R6,DP0+R3+9
+		; 		functionId = nrpn1List[i][1];
+00230	C1BA 		LX	R1,DP0+R3+10
+00231	F191 		SHL	R1,1
+00232	D14A		ADI	R1,_nrpn1List+1
+	0001 R
+00234	D790 		LX R7,DP1+R1
+00235	CFB8 		STX	R7,DP0+R3+8
+		; 		processId = dsp1pcs[processId];
+00236	C1BF 		LX	R1,DP0+R3+15
+00237	D14A		ADI	R1,_dsp1pcs
+	00C0 R
+00239	C790 		LX R7,DP0+R1
+0023A	CFBF 		STX	R7,DP0+R3+15
+		; 	}
+0023B	D0CE		LJMP	L100
+	02C1 R
+		
+0023D		L86
+		; 	else
+		; 	{
+		; 		i = dichotomicSearch( _cptr32(nrpn1BiquadTable), 3, 0, NB_BIQUAD_COMMAND, nrpn );
+0023D	F8D0		DLA	DR0,_nrpn1BiquadTable
+	006C R
+0023F	D2CD		LXS R5,BP+2
+	0002 
+00241	7E05 		XPUSH  R5
+00242	C14C		XPUSHI 24
+	0018 
+00244	C14C		XPUSHI 0
+	0000 
+00246	C14C		XPUSHI 3
+	0003 
+00248	7E00 		XPUSH	R0
+00249	7E01 		XPUSH	R1
+0024A	D7C8		XCALL _dichotomicSearch
+	0000 RE
+0024C	830D 		LW	R3,BP
+0024D	2B0B 		SBI	R3,11
+0024E	C8BA 		STX	R0,DP0+R3+10
+		; 		if (i!=-1)
+0024F	8700 		LW	R7,R0
+00250	D749		CPI R7,-1
+	FFFF 
+00252	E26E 		JZ	L100
+		; 		{
+		; 			if ((i&(1<<15)))
+00253	D74B		ANI R7,-32768
+	8000 
+00255	B72E 		JRZ	R7,L97
+		; 			{
+		; 				i &= 0x7FFF;
+00256	8700 		LW	R7,R0
+00257	D74B		ANI R7,32767
+	7FFF 
+00259	CFBA 		STX	R7,DP0+R3+10
+		; 				if ( i >= NB_BIQUAD_COMMAND ) // higher bound test
+0025A	8607 		LW	R6,R7
+0025B	0E18 		CPI	R6,24
+0025C	E103 		JB L93
+		; 					i--;
+0025D	2F01 		SBI R7,1
+0025E	CFBA 		STX	R7,DP0+R3+10
+0025F	7812 		SJMP	L95
+		
+00260		L93
+		; 				else
+		; 				{
+		; 					if ( nrpn < nrpn1BiquadTable[i].nrpn )
+00260	D748		LI R7,_nrpn1BiquadTable
+	006C R
+00262	830D 		LW	R3,BP
+00263	2B0D 		SBI	R3,13
+00264	CFB1 		STX	R7,DP0+R3+1
+00265	C6BC 		LX	R6,DP0+R3+12
+00266	0703 		LI R7,3
+00267	D4CE 		UMUL R6
+00268	C6B1 		LX	R6,DP0+R3+1
+00269	8107 		LW R1,R7
+0026A	9106 		ADD R1,R6
+0026B	D790 		LX R7,DP1+R1
+0026C	C6BF 		LX	R6,DP0+R3+15
+0026D	8E07 		CMP R6,R7
+0026E	E003 		JAE L95
+		; 						i--;				
+0026F	C7BC 		LX	R7,DP0+R3+12
+00270	2F01 		SBI R7,1
+00271	CFBC 		STX	R7,DP0+R3+12
+		
+00272		L95
+		; 				}
+		
+		; 				if ( !(nrpn1BiquadTable[i].functionId & (1<<14)) )
+00272	D748		LI R7,_nrpn1BiquadTable+1
+	006D R
+00274	830D 		LW	R3,BP
+00275	2B0D 		SBI	R3,13
+00276	CFB1 		STX	R7,DP0+R3+1
+00277	C6BC 		LX	R6,DP0+R3+12
+00278	0703 		LI R7,3
+00279	D4CE 		UMUL R6
+0027A	C6B1 		LX	R6,DP0+R3+1
+0027B	8107 		LW R1,R7
+0027C	9106 		ADD R1,R6
+0027D	D790 		LX R7,DP1+R1
+0027E	D74B		ANI R7,16384
+	4000 
+00280	BF03 		JRNZ	R7,L97
+		; 					i=-1;			
+00281	D748		LI R7,-1
+	FFFF 
+00283	CFBC 		STX	R7,DP0+R3+12
+		
+00284		L97
+		; 			}
+		
+		; 			
+		; 			if ( i != -1 )
+00284	D2CF		LXS R7,BP-1
+	FFFF 
+00286	D749		CPI R7,-1
+	FFFF 
+00288	E238 		JZ	L100
+		; 			{
+		; 				index = nrpn - nrpn1BiquadTable[i].nrpn;
+00289	D748		LI R7,_nrpn1BiquadTable
+	006C R
+0028B	830D 		LW	R3,BP
+0028C	2B0D 		SBI	R3,13
+0028D	CFB1 		STX	R7,DP0+R3+1
+0028E	C6BC 		LX	R6,DP0+R3+12
+0028F	0703 		LI R7,3
+00290	D4CE 		UMUL R6
+00291	C6B1 		LX	R6,DP0+R3+1
+00292	8107 		LW R1,R7
+00293	9106 		ADD R1,R6
+00294	D790 		LX R7,DP1+R1
+00295	C6BF 		LX	R6,DP0+R3+15
+00296	AE07 		SUB R6,R7
+00297	CEBB 		STX	R6,DP0+R3+11
+		; 				functionId = nrpn1BiquadTable[i].functionId;
+00298	D748		LI R7,_nrpn1BiquadTable+1
+	006D R
+0029A	CFB0 		STX	R7,DP0+R3
+0029B	C6BC 		LX	R6,DP0+R3+12
+0029C	0703 		LI R7,3
+0029D	D4CE 		UMUL R6
+0029E	C6B0 		LX	R6,DP0+R3
+0029F	8107 		LW R1,R7
+002A0	9106 		ADD R1,R6
+002A1	D790 		LX R7,DP1+R1
+002A2	CFBA 		STX	R7,DP0+R3+10
+		; 				processId = dsp1pcs[processId];
+002A3	1311 		ADI	R3,17
+002A4	C1B0 		LX	R1,DP0+R3
+002A5	D14A		ADI	R1,_dsp1pcs
+	00C0 R
+002A7	C790 		LX R7,DP0+R1
+002A8	CFB0 		STX	R7,DP0+R3
+		; 				theBiquad = (BiquadParameters *)nrpn1BiquadTable[i].parametersTable;
+002A9	D748		LI R7,_nrpn1BiquadTable+2
+	006E R
+002AB	2B12 		SBI	R3,18
+002AC	CFB0 		STX	R7,DP0+R3
+002AD	C6BD 		LX	R6,DP0+R3+13
+002AE	0703 		LI R7,3
+002AF	D4CE 		UMUL R6
+002B0	C6B0 		LX	R6,DP0+R3
+002B1	8107 		LW R1,R7
+002B2	9106 		ADD R1,R6
+002B3	D790 		LX R7,DP1+R1
+002B4	CFB3 		STX	R7,DP0+R3+3
+		; 				updateCoeffFunc.BIQUAD_UpdateCoeffFuncPtr = _cptr32( &_MixPA_Biquad_UpdateCoeff );
+002B5	F8D0		DLA	DR0,__MixPA_Biquad_UpdateCoeff
+	0000 RE
+002B7	D3C8		STXS R0,BP-7
+	FFF9 
+002B9	D3C9		STXS R1,BP-8
+	FFF8 
+		; 				updateCoeffFunc.BIQUAD_FlatFuncPtr = _cptr32( &_MixPA_Biquad_Flat );
+002BB	F8D0		DLA	DR0,__MixPA_Biquad_Flat
+	0000 RE
+002BD	D3C8		STXS R0,BP-9
+	FFF7 
+002BF	D3C9		STXS R1,BP-10
+	FFF6 
+		; 			}
+		
+002C1		L100
+		; 		
+		; 		}
+		
+		; 	
+		; 	}
+		
+		; 	
+		; 	if (i != -1)
+002C1	830D 		LW	R3,BP
+002C2	2B0B 		SBI	R3,11
+002C3	C7BA 		LX	R7,DP0+R3+10
+002C4	D749		CPI R7,-1
+	FFFF 
+002C6	FFE7		JE	L107
+	0131 
+		; 	{
+		; 		switch (functionId)
+002C8	C1B8 		LX	R1,DP0+R3+8
+002C9	0919 		CPI	R1,25
+002CA	E108 		JB L130
+002CB	0434 		LI R4,52
+002CC	8C01 		CMP	R4,R1
+002CD	FCE7		JBS	L131
+	0011 
+			 
+			 
+			 
+			 
+002CF	D14A		ADI	R1,L132-25
+	009B R
+002D1	D790 		LX R7,DP1+R1
+002D2	C749 		RJMP R7
+		
+		
+002D3		L130
+002D3	D2CF		LXS R7,BP-3
+	FFFD 
+002D5	BF02 		JRNZ	R7,$+3
+002D6	D0CE		LJMP	L123
+	038C R
+002D8	0F01 		CPI R7,1
+002D9	FFE7		JE	L124
+	00BA 
+002DB	0F02 		CPI R7,2
+002DC	FFE7		JE	L125
+	00C0 
+002DE	D0CE		LJMP L107
+	03F9 R
+		
+002E0		L131
+002E0	D2CF		LXS R7,BP-3
+	FFFD 
+002E2	D749		CPI R7,16387
+	4003 
+002E4	FFE7		JE	L126
+	00C2 
+002E6	D749		CPI R7,16388
+	4004 
+002E8	FFE7		JE	L127
+	00D1 
+002EA	D749		CPI R7,16389
+	4005 
+002EC	FFE7		JE	L128
+	00E1 
+002EE	D749		CPI R7,16390
+	4006 
+002F0	FFE7		JE	L129
+	00F3 
+002F2	D0CE		LJMP L107
+	03F9 R
+		
+		; 		{
+		
+002F4		L109
+		; 			//Delay
+		; 			case 0x001F: _MixPA_Delay_OnOff( dspId, processId, val8bit ); return 1;
+002F4	830D 		LW	R3,BP
+002F5	2B0B 		SBI	R3,11
+002F6	C0B7 		LX	R0,DP0+R3+7
+002F7	C1BF 		LX	R1,DP0+R3+15
+002F8	C4BE 		LX	R4,DP0+R3+14
+002F9	D6C8		LCALL	__MixPA_Delay_OnOff$R4R1R0$
+	0000 RE
+002FB	0001 		LI R0,1
+002FC	D0CE		LJMP L74
+	03FA R
+		
+002FE		L110
+		; 			case 0x0020: _MixPA_Delay_SetTime( dspId, processId, dvalue ); return 1;
+002FE	FBE2		DLXS	DR3,BP-6
+	FFFA 
+00300	FBF7 		SWAP	DR3
+00301	830D 		LW	R3,BP
+00302	2B0B 		SBI	R3,11
+00303	C1BF 		LX	R1,DP0+R3+15
+00304	C4BE 		LX	R4,DP0+R3+14
+00305	D6C8		LCALL	__MixPA_Delay_SetTime$R4R1R7R6$
+	0000 RE
+00307	0001 		LI R0,1
+00308	D0CE		LJMP L74
+	03FA R
+		
+0030A		L111
+		; 			case 0x0021: _MixPA_Delay_OutGainValue( dspId, processId, value ); return 1;
+0030A	D2CF		LXS	R7,BP+6
+	0006 
+0030C	830D 		LW	R3,BP
+0030D	2B0B 		SBI	R3,11
+0030E	C1BF 		LX	R1,DP0+R3+15
+0030F	C4BE 		LX	R4,DP0+R3+14
+00310	D6C8		LCALL	__MixPA_Delay_OutGainValue$R4R1R7$
+	0000 RE
+00312	0001 		LI R0,1
+00313	D0CE		LJMP L74
+	03FA R
+		
+00315		L112
+		; 			case 0x0022: _MixPA_Delay_OutGainPhase( dspId, processId, val8bit ); return 1;
+00315	830D 		LW	R3,BP
+00316	2B0B 		SBI	R3,11
+00317	C0B7 		LX	R0,DP0+R3+7
+00318	C1BF 		LX	R1,DP0+R3+15
+00319	C4BE 		LX	R4,DP0+R3+14
+0031A	D6C8		LCALL	__MixPA_Delay_OutGainPhase$R4R1R0$
+	0000 RE
+0031C	0001 		LI R0,1
+0031D	D0CE		LJMP L74
+	03FA R
+		
+0031F		L113
+		; 			//LevelDetect
+		; 			case 0x0033: _MixPA_LevelDetect_Attack( dspId, processId, value ); return 1;
+0031F	D2CF		LXS	R7,BP+6
+	0006 
+00321	830D 		LW	R3,BP
+00322	2B0B 		SBI	R3,11
+00323	C1BF 		LX	R1,DP0+R3+15
+00324	C4BE 		LX	R4,DP0+R3+14
+00325	D6C8		LCALL	__MixPA_LevelDetect_Attack$R4R1R7$
+	0000 RE
+00327	0001 		LI R0,1
+00328	D0CE		LJMP L74
+	03FA R
+		
+0032A		L114
+		; 			case 0x0034: _MixPA_LevelDetect_Release( dspId, processId, value ); return 1;
+0032A	D2CF		LXS	R7,BP+6
+	0006 
+0032C	830D 		LW	R3,BP
+0032D	2B0B 		SBI	R3,11
+0032E	C1BF 		LX	R1,DP0+R3+15
+0032F	C4BE 		LX	R4,DP0+R3+14
+00330	D6C8		LCALL	__MixPA_LevelDetect_Release$R4R1R7$
+	0000 RE
+00332	0001 		LI R0,1
+00333	D0CE		LJMP L74
+	03FA R
+		
+00335		L115
+		; 			//Compressor
+		; 			case 0x0019:  sendSysExMessage( value, _MixPA_Compressor_GetGainReduction( dspId, processId ) ); return 1;
+00335	830D 		LW	R3,BP
+00336	2B0B 		SBI	R3,11
+00337	C1BF 		LX	R1,DP0+R3+15
+00338	C4BE 		LX	R4,DP0+R3+14
+00339	D6C8		LCALL	__MixPA_Compressor_GetGainReduction$R4R1$
+	0000 RE
+0033B	7E00 		XPUSH  R0
+0033C	D2CE		LXS R6,BP+6
+	0006 
+0033E	7E06 		XPUSH	R6
+0033F	D7C8		XCALL  _sendSysExMessage
+	0000 RE
+00341	0001 		LI R0,1
+00342	D0CE		LJMP L74
+	03FA R
+		
+00344		L116
+		; 			case 0x001A: _MixPA_Compressor_OnOff( dspId, processId, val8bit ); return 1;
+00344	830D 		LW	R3,BP
+00345	2B0B 		SBI	R3,11
+00346	C0B7 		LX	R0,DP0+R3+7
+00347	C1BF 		LX	R1,DP0+R3+15
+00348	C4BE 		LX	R4,DP0+R3+14
+00349	D6C8		LCALL	__MixPA_Compressor_OnOff$R4R1R0$
+	0000 RE
+0034B	0001 		LI R0,1
+0034C	D0CE		LJMP L74
+	03FA R
+		
+0034E		L117
+		; 			case 0x001B: _MixPA_Compressor_Threshold( dspId, processId, value ); return 1;
+0034E	D2C8		LXS	R0,BP+6
+	0006 
+00350	830D 		LW	R3,BP
+00351	2B0B 		SBI	R3,11
+00352	C1BF 		LX	R1,DP0+R3+15
+00353	C4BE 		LX	R4,DP0+R3+14
+00354	D6C8		LCALL	__MixPA_Compressor_Threshold$R4R1R0$
+	0000 RE
+00356	0001 		LI R0,1
+00357	D0CE		LJMP L74
+	03FA R
+		
+00359		L118
+		; 			case 0x001C: _MixPA_Compressor_Ratio( dspId, processId, value ); return 1;
+00359	D2CF		LXS	R7,BP+6
+	0006 
+0035B	830D 		LW	R3,BP
+0035C	2B0B 		SBI	R3,11
+0035D	C1BF 		LX	R1,DP0+R3+15
+0035E	C4BE 		LX	R4,DP0+R3+14
+0035F	D6C8		LCALL	__MixPA_Compressor_Ratio$R4R1R7$
+	0000 RE
+00361	0001 		LI R0,1
+00362	D0CE		LJMP L74
+	03FA R
+		
+00364		L119
+		; 			case 0x001D: _MixPA_Compressor_Boost( dspId, processId, value ); return 1;
+00364	D2CF		LXS	R7,BP+6
+	0006 
+00366	830D 		LW	R3,BP
+00367	2B0B 		SBI	R3,11
+00368	C1BF 		LX	R1,DP0+R3+15
+00369	C4BE 		LX	R4,DP0+R3+14
+0036A	D6C8		LCALL	__MixPA_Compressor_Boost$R4R1R7$
+	0000 RE
+0036C	0001 		LI R0,1
+0036D	D0CE		LJMP L74
+	03FA R
+		
+0036F		L120
+		; 			case 0x001E: _MixPA_Compressor_BoostPhase( dspId, processId, val8bit ); return 1;
+0036F	830D 		LW	R3,BP
+00370	2B0B 		SBI	R3,11
+00371	C0B7 		LX	R0,DP0+R3+7
+00372	C1BF 		LX	R1,DP0+R3+15
+00373	C4BE 		LX	R4,DP0+R3+14
+00374	D6C8		LCALL	__MixPA_Compressor_BoostPhase$R4R1R0$
+	0000 RE
+00376	0001 		LI R0,1
+00377	D0CE		LJMP L74
+	03FA R
+		
+00379		L121
+		; 			//Gain
+		; 			case 0x002F: _MixPA_Gain_Value( dspId, processId, value ); return 1;
+00379	D2CF		LXS	R7,BP+6
+	0006 
+0037B	830D 		LW	R3,BP
+0037C	2B0B 		SBI	R3,11
+0037D	C1BF 		LX	R1,DP0+R3+15
+0037E	C4BE 		LX	R4,DP0+R3+14
+0037F	D6C8		LCALL	__MixPA_Gain_Value$R4R1R7$
+	0000 RE
+00381	0001 		LI R0,1
+00382	7877 		SJMP	L74
+		
+00383		L122
+		; 			case 0x0030: _MixPA_Gain_Phase( dspId, processId, val8bit ); return 1;
+00383	830D 		LW	R3,BP
+00384	2B0B 		SBI	R3,11
+00385	C0B7 		LX	R0,DP0+R3+7
+00386	C1BF 		LX	R1,DP0+R3+15
+00387	C4BE 		LX	R4,DP0+R3+14
+00388	D6C8		LCALL	__MixPA_Gain_Phase$R4R1R0$
+	0000 RE
+0038A	0001 		LI R0,1
+0038B	786E 		SJMP	L74
+		
+0038C		L123
+		; 			//Biquad
+		; 			case 0x0000: _MixPA_Biquad_OnOff( dspId, processId, val8bit ); return 1;
+0038C	830D 		LW	R3,BP
+0038D	2B0B 		SBI	R3,11
+0038E	C0B7 		LX	R0,DP0+R3+7
+0038F	C1BF 		LX	R1,DP0+R3+15
+00390	C4BE 		LX	R4,DP0+R3+14
+00391	D6C8		LCALL	__MixPA_Biquad_OnOff$R4R1R0$
+	0000 RE
+00393	0001 		LI R0,1
+00394	7865 		SJMP	L74
+		
+00395		L124
+		; 			case 0x0001: _MixPA_Biquad_InGainPhase( dspId, processId, val8bit ); return 1;
+00395	830D 		LW	R3,BP
+00396	2B0B 		SBI	R3,11
+00397	C0B7 		LX	R0,DP0+R3+7
+00398	C1BF 		LX	R1,DP0+R3+15
+00399	C4BE 		LX	R4,DP0+R3+14
+0039A	D6C8		LCALL	__MixPA_Biquad_InGainPhase$R4R1R0$
+	0000 RE
+0039C	0001 		LI R0,1
+0039D	785C 		SJMP	L74
+		
+0039E		L125
+		; 			case 0x0002: _MixPA_Biquad_InGainValue( dspId, processId, value ); return 1;
+0039E	D2CF		LXS	R7,BP+6
+	0006 
+003A0	830D 		LW	R3,BP
+003A1	2B0B 		SBI	R3,11
+003A2	C1BF 		LX	R1,DP0+R3+15
+003A3	C4BE 		LX	R4,DP0+R3+14
+003A4	D6C8		LCALL	__MixPA_Biquad_InGainValue$R4R1R7$
+	0000 RE
+003A6	0001 		LI R0,1
+003A7	7852 		SJMP	L74
+		
+003A8		L126
+		; 			case 0x4003: SetFilterType( &updateCoeffFunc, theBiquad, dspId, processId, index, val8bit ); return 1;
+003A8	830D 		LW	R3,BP
+003A9	2B0B 		SBI	R3,11
+003AA	C7B7 		LX	R7,DP0+R3+7
+003AB	7E07 		XPUSH  R7
+003AC	C7B9 		LX	R7,DP0+R3+9
+003AD	7E07 		XPUSH  R7
+003AE	C7BF 		LX	R7,DP0+R3+15
+003AF	7E07 		XPUSH  R7
+003B0	C7BE 		LX	R7,DP0+R3+14
+003B1	7E07 		XPUSH  R7
+003B2	C7B0 		LX	R7,DP0+R3
+003B3	7E07 		XPUSH  R7
+003B4	870D 		LW R7,BP
+003B5	2F0A 		SBI	R7,10
+003B6	7E07 		XPUSH	R7
+003B7	D7C8		XCALL  _SetFilterType
+	0000 RE
+003B9	0001 		LI R0,1
+003BA	783F 		SJMP	L74
+		
+003BB		L127
+		; 			case 0x4004: SetFilterQ( &updateCoeffFunc, theBiquad, dspId, processId, index, value ); return 1;
+003BB	D2CE		LXS R6,BP+6
+	0006 
+003BD	7E06 		XPUSH	R6
+003BE	830D 		LW	R3,BP
+003BF	2B0B 		SBI	R3,11
+003C0	C7B9 		LX	R7,DP0+R3+9
+003C1	7E07 		XPUSH  R7
+003C2	C7BF 		LX	R7,DP0+R3+15
+003C3	7E07 		XPUSH  R7
+003C4	C7BE 		LX	R7,DP0+R3+14
+003C5	7E07 		XPUSH  R7
+003C6	C7B0 		LX	R7,DP0+R3
+003C7	7E07 		XPUSH  R7
+003C8	870D 		LW R7,BP
+003C9	2F0A 		SBI	R7,10
+003CA	7E07 		XPUSH	R7
+003CB	D7C8		XCALL  _SetFilterQ
+	0000 RE
+003CD	0001 		LI R0,1
+003CE	782B 		SJMP L74
+		
+003CF		L128
+		; 			case 0x4005: SetFilterFreq( &updateCoeffFunc, theBiquad, dspId, processId, index, dvalue ); return 1;
+003CF	FBE2		DLXS	DR3,BP-6
+	FFFA 
+003D1	FBF7 		SWAP	DR3
+003D2	7E06 		XPUSH  R6
+003D3	7E07 		XPUSH	R7
+003D4	830D 		LW	R3,BP
+003D5	2B0B 		SBI	R3,11
+003D6	C7B9 		LX	R7,DP0+R3+9
+003D7	7E07 		XPUSH  R7
+003D8	C7BF 		LX	R7,DP0+R3+15
+003D9	7E07 		XPUSH  R7
+003DA	C7BE 		LX	R7,DP0+R3+14
+003DB	7E07 		XPUSH  R7
+003DC	C7B0 		LX	R7,DP0+R3
+003DD	7E07 		XPUSH  R7
+003DE	870D 		LW R7,BP
+003DF	2F0A 		SBI	R7,10
+003E0	7E07 		XPUSH	R7
+003E1	D7C8		XCALL  _SetFilterFreq
+	0000 RE
+003E3	0001 		LI R0,1
+003E4	7815 		SJMP L74
+		
+003E5		L129
+		; 			case 0x4006: SetFilterGain( &updateCoeffFunc, theBiquad, dspId, processId, index, value ); return 1;
+003E5	D2CE		LXS R6,BP+6
+	0006 
+003E7	7E06 		XPUSH	R6
+003E8	830D 		LW	R3,BP
+003E9	2B0B 		SBI	R3,11
+003EA	C7B9 		LX	R7,DP0+R3+9
+003EB	7E07 		XPUSH  R7
+003EC	C7BF 		LX	R7,DP0+R3+15
+003ED	7E07 		XPUSH  R7
+003EE	C7BE 		LX	R7,DP0+R3+14
+003EF	7E07 		XPUSH  R7
+003F0	C7B0 		LX	R7,DP0+R3
+003F1	7E07 		XPUSH  R7
+003F2	870D 		LW R7,BP
+003F3	2F0A 		SBI	R7,10
+003F4	7E07 		XPUSH	R7
+003F5	D7C8		XCALL  _SetFilterGain
+	0000 RE
+003F7	0001 		LI R0,1
+003F8	7801 		SJMP L74
+		
+003F9		L107
+		; 		
+		; 		}
+		; 	
+		; 	}
+		
+		; 	
+		; 	#ifdef _customPostNrpnFunction1
+		; 	if ( customPostNrpnFunction1( dspId, nrpn, val8bit, value, dvalue ) )// Do all your custom post NRPN code into this function
+		; 		return 1;
+		; 	#endif
+		; 	return 0;
+003F9	0000 		LI R0,0
+		
+003FA		L74
+003FA	D5CE 		XRET 6
+003FB	----
+00000			.area bss(RAM,REL,CON)
+			PUBLIC _biquad1RawFrequency14
+00000		_biquad1RawFrequency14	DS 2
+			PUBLIC _biquad1RawFrequency15
+00002		_biquad1RawFrequency15	DS 2
+			PUBLIC _biquad1RawFrequency6
+00004		_biquad1RawFrequency6	DS 2
+			PUBLIC _biquad1RawFrequency7
+00006		_biquad1RawFrequency7	DS 2
+			PUBLIC _biquad1RawFrequency9
+00008		_biquad1RawFrequency9	DS 12
+			PUBLIC _biquad1RawFrequency2
+00014		_biquad1RawFrequency2	DS 12
+			PUBLIC _biquad1XoverType14
+00020		_biquad1XoverType14	DS 1
+			PUBLIC _biquad1XoverType15
+00021		_biquad1XoverType15	DS 1
+			PUBLIC _biquad1XoverType6
+00022		_biquad1XoverType6	DS 1
+			PUBLIC _biquad1XoverType7
+00023		_biquad1XoverType7	DS 1
+			PUBLIC _biquad1XoverType9
+00024		_biquad1XoverType9	DS 6
+			PUBLIC _biquad1XoverType2
+0002A		_biquad1XoverType2	DS 6
+			PUBLIC _biquad1Type14
+00030		_biquad1Type14	DS 1
+			PUBLIC _biquad1Type15
+00031		_biquad1Type15	DS 1
+			PUBLIC _biquad1Type6
+00032		_biquad1Type6	DS 1
+			PUBLIC _biquad1Type7
+00033		_biquad1Type7	DS 1
+			PUBLIC _biquad1Type9
+00034		_biquad1Type9	DS 6
+			PUBLIC _biquad1Type2
+0003A		_biquad1Type2	DS 6
+			PUBLIC _biquad1Parameters14
+00040		_biquad1Parameters14	DS 8
+			PUBLIC _biquad1Parameters15
+00048		_biquad1Parameters15	DS 8
+			PUBLIC _biquad1Parameters6
+00050		_biquad1Parameters6	DS 8
+			PUBLIC _biquad1Parameters7
+00058		_biquad1Parameters7	DS 8
+			PUBLIC _biquad1Parameters9
+00060		_biquad1Parameters9	DS 48
+			PUBLIC _biquad1Parameters2
+00090		_biquad1Parameters2	DS 48
+			EXTRN _SetFilterType
+			EXTRN _SetFilterQ
+			EXTRN _SetFilterFreq
+			EXTRN _SetFilterGain
+			EXTRN _sendSysExMessage
+			PUBLIC _dsp1pcs
+000C0		_dsp1pcs	DS 17
+			EXTRN _dichotomicSearch
+			EXTRN __MixPA_Biquad_Flat
+			EXTRN __MixPA_Biquad_UpdateCoeff
+			EXTRN	__MixPA_Init$$
+			EXTRN	__MixPA_Gain_Allocate$R4$
+			EXTRN	__MixPA_SetProcIN$R4R1R7$
+			EXTRN	__MixPA_SetProcOUT$R4R1R7$
+			EXTRN	__MixPA_Biquad_Allocate$R4R1$
+			EXTRN	__MixPA_LevelDetect_Allocate$R4$
+			EXTRN	__MixPA_Compressor_Allocate$R4$
+			EXTRN	__MixPA_Compressor_ConnectLevel$R4R2R1$
+			EXTRN	__MixPA_Delay_Allocate$R4$
+			EXTRN	__MixPA_Delay_SetStartAddr$R4R1R2R0$
+			EXTRN	__MixPA_Delay_OnOff$R4R1R0$
+			EXTRN	__MixPA_Delay_SetTime$R4R1R7R6$
+			EXTRN	__MixPA_Delay_OutGainValue$R4R1R7$
+			EXTRN	__MixPA_Delay_OutGainPhase$R4R1R0$
+			EXTRN	__MixPA_LevelDetect_Attack$R4R1R7$
+			EXTRN	__MixPA_LevelDetect_Release$R4R1R7$
+			EXTRN	__MixPA_Compressor_GetGainReduction$R4R1$
+			EXTRN	__MixPA_Compressor_OnOff$R4R1R0$
+			EXTRN	__MixPA_Compressor_Threshold$R4R1R0$
+			EXTRN	__MixPA_Compressor_Ratio$R4R1R7$
+			EXTRN	__MixPA_Compressor_Boost$R4R1R7$
+			EXTRN	__MixPA_Compressor_BoostPhase$R4R1R0$
+			EXTRN	__MixPA_Gain_Value$R4R1R7$
+			EXTRN	__MixPA_Gain_Phase$R4R1R0$
+			EXTRN	__MixPA_Biquad_OnOff$R4R1R0$
+			EXTRN	__MixPA_Biquad_InGainPhase$R4R1R0$
+			EXTRN	__MixPA_Biquad_InGainValue$R4R1R7$
+000D1	----
+!0 error(s) 0 warning(s)

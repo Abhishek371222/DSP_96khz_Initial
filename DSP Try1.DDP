@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<DREAM_DSPDESIGNER_Configuration Version="1.01" SoftwareVersion="1.3.3.9" CreatedWith="1.3.3.9">
+  <DSPs>
+    <DSP Index="1" PositionX="0.10000000149011612" PositionY="0.15000000596046448" ModuleId="1" Name="DSP" nrpn="1">
+      <ProcessConnections>
+        <ProcessConnection ConnectIdx="0" SrcNodeId="1" SrcChnIndex="0" DstNodeId="5" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="1" SrcNodeId="2" SrcChnIndex="0" DstNodeId="3" DstChnIndex="1"/>
+        <ProcessConnection ConnectIdx="2" SrcNodeId="3" SrcChnIndex="0" DstNodeId="1" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="3" SrcNodeId="3" SrcChnIndex="0" DstNodeId="15" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="4" SrcNodeId="4" SrcChnIndex="0" DstNodeId="14" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="5" SrcNodeId="7" SrcChnIndex="0" DstNodeId="9" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="6" SrcNodeId="7" SrcChnIndex="0" DstNodeId="10" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="7" SrcNodeId="8" SrcChnIndex="0" DstNodeId="12" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="8" SrcNodeId="9" SrcChnIndex="0" DstNodeId="10" DstChnIndex="1"/>
+        <ProcessConnection ConnectIdx="9" SrcNodeId="10" SrcChnIndex="0" DstNodeId="8" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="10" SrcNodeId="10" SrcChnIndex="0" DstNodeId="16" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="11" SrcNodeId="11" SrcChnIndex="0" DstNodeId="7" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="12" SrcNodeId="14" SrcChnIndex="0" DstNodeId="2" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="13" SrcNodeId="14" SrcChnIndex="0" DstNodeId="3" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="14" SrcNodeId="15" SrcChnIndex="0" DstNodeId="6" DstChnIndex="0"/>
+        <ProcessConnection ConnectIdx="15" SrcNodeId="16" SrcChnIndex="0" DstNodeId="13" DstChnIndex="0"/>
+      </ProcessConnections>
+      <Processes>
+        <Process PositionX="0.45700000000000002" PositionY="0.058585858585858595" Index="0" Name="Delay" InNb="1" OutNb="1" ProcessId="515" NCount="268435457" MemoryDelay="3" nrpn="3">
+          <CommandList>
+            <Commands C_elay_OnOff="00000300" C_ay_SetTime="00000301" C_tGainValue="00000302" C_tGainPhase="00000303"/>
+          </CommandList>
+          <Class name="Delay">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="4" NumberOfFixedControls="4"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="Time" fixedNrpn2="32769" fixedName3="Gain" fixedNrpn3="16386" fixedName4="180deg" fixedNrpn4="3"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" fixedValue4="0" delayCount="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.2545" PositionY="0.097474747474747478" Index="1" Name="LevelDetect" InNb="1" OutNb="1" ProcessId="6" NCount="1" MemoryDelay="1" nrpn="4">
+          <CommandList>
+            <Commands C_ect_Attack="00000400" C_ct_Release="00000401"/>
+          </CommandList>
+          <Class name="LevelDetect">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="2" NumberOfFixedControls="2"/>
+                <Controls fixedName1="Attack" fixedNrpn1="16384" fixedName2="Release" fixedNrpn2="16385"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="8192" fixedValue2="8192"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.33900000000000002" PositionY="0.077777777777777779" Index="2" Name="Compressor" InNb="2" OutNb="1" ProcessId="2" NCount="1" MemoryDelay="1" nrpn="5">
+          <CommandList>
+            <Commands C_nReduction="00000500" C_ssor_OnOff="00000501" C__Threshold="00000502" C_ssor_Ratio="00000503" C_ssor_Boost="00000504" C_BoostPhase="00000505"/>
+          </CommandList>
+          <Class name="Compressor">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="5" NumberOfFixedControls="5"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="1" fixedName2="Threshold" fixedNrpn2="16386" fixedName3="Ratio" fixedNrpn3="16387" fixedName4="Boost" fixedNrpn4="16388" fixedName5="180deg" fixedNrpn5="5"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="13461" fixedValue3="12398" fixedValue4="4162" fixedValue5="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.065000000000000002" PositionY="0.069696969696969702" Index="3" Name="Gain" InNb="1" OutNb="1" ProcessId="5" NCount="1" MemoryDelay="1" nrpn="1">
+          <CommandList>
+            <Commands C_Gain_Value="00000100" C_Gain_Phase="00000101"/>
+          </CommandList>
+          <Class name="Gain">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="2" NumberOfFixedControls="2"/>
+                <Controls fixedName1="Gain" fixedNrpn1="16384" fixedName2="180deg" fixedNrpn2="1"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="14847" fixedValue2="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.54700000000000004" PositionY="0.058585858585858595" Index="4" Name="Biquad" InNb="1" OutNb="1" ProcessId="513" NCount="536870913" MemoryDelay="1" nrpn="6">
+          <CommandList>
+            <Commands C_quad_OnOff="00000600" C_nGainPhase="00000601" C_nGainValue="00000602" C_FilterType="00000603" C_SetFilterQ="00000622" C_FilterFreq="00000641" C_FilterGain="00000660"/>
+          </CommandList>
+          <Class name="Biquad">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="7" NumberOfFixedControls="3"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="180deg" fixedNrpn2="1" fixedName3="Gain" fixedNrpn3="16386" Name1="Type1" Nrpn1="3" Name2="Q1" Nrpn2="16418" Name3="Freq1" Nrpn3="32833" Name4="Gain1" Nrpn4="96"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" Value1="66" Value2="955" Value3="6144000" Value4="64"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.54600000000000004" PositionY="0.10252525252525252" Index="5" Name="Biquad" InNb="1" OutNb="1" ProcessId="513" NCount="536870913" MemoryDelay="1" nrpn="7">
+          <CommandList>
+            <Commands C_quad_OnOff="00000700" C_nGainPhase="00000701" C_nGainValue="00000702" C_FilterType="00000703" C_SetFilterQ="00000722" C_FilterFreq="00000741" C_FilterGain="00000760"/>
+          </CommandList>
+          <Class name="Biquad">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="7" NumberOfFixedControls="3"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="180deg" fixedNrpn2="1" fixedName3="Gain" fixedNrpn3="16386" Name1="Type1" Nrpn1="3" Name2="Q1" Nrpn2="16418" Name3="Freq1" Nrpn3="32833" Name4="Gain1" Nrpn4="96"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" Value1="106" Value2="955" Value3="6144000" Value4="64"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.159" PositionY="0.21414141414141413" Index="6" Name="Biquad" InNb="1" OutNb="1" ProcessId="513" NCount="536870918" MemoryDelay="1" nrpn="9">
+          <CommandList>
+            <Commands C_quad_OnOff="00000900" C_nGainPhase="00000901" C_nGainValue="00000902" C_FilterType="00000903" C_SetFilterQ="00000922" C_FilterFreq="00000941" C_FilterGain="00000960"/>
+          </CommandList>
+          <Class name="Biquad">
+            <CountGroup count="6" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="27" NumberOfFixedControls="3"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="180deg" fixedNrpn2="1" fixedName3="Gain" fixedNrpn3="16386" Name1="Type1" Nrpn1="3" Name2="Q1" Nrpn2="16418" Name3="Freq1" Nrpn3="32833" Name4="Gain1" Nrpn4="96" Name5="Type2" Nrpn5="4" Name6="Q2" Nrpn6="16419" Name7="Freq2" Nrpn7="32834" Name8="Gain2" Nrpn8="97" Name9="Type3" Nrpn9="5" Name10="Q3" Nrpn10="16420" Name11="Freq3" Nrpn11="32835" Name12="Gain3" Nrpn12="98" Name13="Type4" Nrpn13="6" Name14="Q4" Nrpn14="16421" Name15="Freq4" Nrpn15="32836" Name16="Gain4" Nrpn16="99" Name17="Type5" Nrpn17="7" Name18="Q5" Nrpn18="16422" Name19="Freq5" Nrpn19="32837" Name20="Gain5" Nrpn20="100" Name21="Type6" Nrpn21="8" Name22="Q6" Nrpn22="16423" Name23="Freq6" Nrpn23="32838" Name24="Gain6" Nrpn24="101"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" Value1="7" Value2="955" Value3="240889" Value4="71" Value5="1" Value6="955" Value7="1097323" Value8="59" Value9="1" Value10="955" Value11="3381658" Value12="65" Value13="1" Value14="955" Value15="10259736" Value16="64" Value17="1" Value18="955" Value19="20731625" Value20="65" Value21="6" Value22="955" Value23="39352736" Value24="71"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.46700000000000003" PositionY="0.19393939393939391" Index="7" Name="Delay" InNb="1" OutNb="1" ProcessId="515" NCount="268435457" MemoryDelay="3" nrpn="10">
+          <CommandList>
+            <Commands C_elay_OnOff="00000A00" C_ay_SetTime="00000A01" C_tGainValue="00000A02" C_tGainPhase="00000A03"/>
+          </CommandList>
+          <Class name="Delay">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="4" NumberOfFixedControls="4"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="Time" fixedNrpn2="32769" fixedName3="Gain" fixedNrpn3="16386" fixedName4="180deg" fixedNrpn4="3"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" fixedValue4="0" delayCount="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.26100000000000001" PositionY="0.23434343434343435" Index="8" Name="LevelDetect" InNb="1" OutNb="1" ProcessId="6" NCount="1" MemoryDelay="1" nrpn="11">
+          <CommandList>
+            <Commands C_ect_Attack="00000B00" C_ct_Release="00000B01"/>
+          </CommandList>
+          <Class name="LevelDetect">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="2" NumberOfFixedControls="2"/>
+                <Controls fixedName1="Attack" fixedNrpn1="16384" fixedName2="Release" fixedNrpn2="16385"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="8192" fixedValue2="8192"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.34649999999999997" PositionY="0.22222222222222221" Index="9" Name="Compressor" InNb="2" OutNb="1" ProcessId="2" NCount="1" MemoryDelay="1" nrpn="12">
+          <CommandList>
+            <Commands C_nReduction="00000C00" C_ssor_OnOff="00000C01" C__Threshold="00000C02" C_ssor_Ratio="00000C03" C_ssor_Boost="00000C04" C_BoostPhase="00000C05"/>
+          </CommandList>
+          <Class name="Compressor">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="5" NumberOfFixedControls="5"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="1" fixedName2="Threshold" fixedNrpn2="16386" fixedName3="Ratio" fixedNrpn3="16387" fixedName4="Boost" fixedNrpn4="16388" fixedName5="180deg" fixedNrpn5="5"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="13461" fixedValue3="12660" fixedValue4="3985" fixedValue5="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.065000000000000002" PositionY="0.21212121212121213" Index="10" Name="Gain" InNb="1" OutNb="1" ProcessId="5" NCount="1" MemoryDelay="1" nrpn="13">
+          <CommandList>
+            <Commands C_Gain_Value="00000D00" C_Gain_Phase="00000D01"/>
+          </CommandList>
+          <Class name="Gain">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="2" NumberOfFixedControls="2"/>
+                <Controls fixedName1="Gain" fixedNrpn1="16384" fixedName2="180deg" fixedNrpn2="1"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="14847" fixedValue2="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.54500000000000004" PositionY="0.19343434343434343" Index="11" Name="Biquad" InNb="1" OutNb="1" ProcessId="513" NCount="536870913" MemoryDelay="1" nrpn="14">
+          <CommandList>
+            <Commands C_quad_OnOff="00000E00" C_nGainPhase="00000E01" C_nGainValue="00000E02" C_FilterType="00000E03" C_SetFilterQ="00000E22" C_FilterFreq="00000E41" C_FilterGain="00000E60"/>
+          </CommandList>
+          <Class name="Biquad">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="7" NumberOfFixedControls="3"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="180deg" fixedNrpn2="1" fixedName3="Gain" fixedNrpn3="16386" Name1="Type1" Nrpn1="3" Name2="Q1" Nrpn2="16418" Name3="Freq1" Nrpn3="32833" Name4="Gain1" Nrpn4="96"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" Value1="66" Value2="955" Value3="6144000" Value4="64"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.54649999999999999" PositionY="0.24191919191919192" Index="12" Name="Biquad" InNb="1" OutNb="1" ProcessId="513" NCount="536870913" MemoryDelay="1" nrpn="15">
+          <CommandList>
+            <Commands C_quad_OnOff="00000F00" C_nGainPhase="00000F01" C_nGainValue="00000F02" C_FilterType="00000F03" C_SetFilterQ="00000F22" C_FilterFreq="00000F41" C_FilterGain="00000F60"/>
+          </CommandList>
+          <Class name="Biquad">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="7" NumberOfFixedControls="3"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="180deg" fixedNrpn2="1" fixedName3="Gain" fixedNrpn3="16386" Name1="Type1" Nrpn1="3" Name2="Q1" Nrpn2="16418" Name3="Freq1" Nrpn3="32833" Name4="Gain1" Nrpn4="96"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" Value1="106" Value2="955" Value3="6144000" Value4="64"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.16400000000000001" PositionY="0.069696969696969702" Index="13" Name="Biquad" InNb="1" OutNb="1" ProcessId="513" NCount="536870918" MemoryDelay="1" nrpn="2">
+          <CommandList>
+            <Commands C_quad_OnOff="00000200" C_nGainPhase="00000201" C_nGainValue="00000202" C_FilterType="00000203" C_SetFilterQ="00000222" C_FilterFreq="00000241" C_FilterGain="00000260"/>
+          </CommandList>
+          <Class name="Biquad">
+            <CountGroup count="6" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="27" NumberOfFixedControls="3"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="180deg" fixedNrpn2="1" fixedName3="Gain" fixedNrpn3="16386" Name1="Type1" Nrpn1="3" Name2="Q1" Nrpn2="16418" Name3="Freq1" Nrpn3="32833" Name4="Gain1" Nrpn4="96" Name5="Type2" Nrpn5="4" Name6="Q2" Nrpn6="16419" Name7="Freq2" Nrpn7="32834" Name8="Gain2" Nrpn8="97" Name9="Type3" Nrpn9="5" Name10="Q3" Nrpn10="16420" Name11="Freq3" Nrpn11="32835" Name12="Gain3" Nrpn12="98" Name13="Type4" Nrpn13="6" Name14="Q4" Nrpn14="16421" Name15="Freq4" Nrpn15="32836" Name16="Gain4" Nrpn16="99" Name17="Type5" Nrpn17="7" Name18="Q5" Nrpn18="16422" Name19="Freq5" Nrpn19="32837" Name20="Gain5" Nrpn20="100" Name21="Type6" Nrpn21="8" Name22="Q6" Nrpn22="16423" Name23="Freq6" Nrpn23="32838" Name24="Gain6" Nrpn24="101"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" Value1="7" Value2="955" Value3="240845" Value4="71" Value5="1" Value6="955" Value7="1097318" Value8="59" Value9="1" Value10="955" Value11="3381658" Value12="65" Value13="1" Value14="955" Value15="10256384" Value16="64" Value17="1" Value18="955" Value19="20729856" Value20="65" Value21="6" Value22="955" Value23="39350272" Value24="71"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.46300000000000002" PositionY="0.10404040404040404" Index="14" Name="Delay" InNb="1" OutNb="1" ProcessId="515" NCount="268435457" MemoryDelay="3" nrpn="8">
+          <CommandList>
+            <Commands C_elay_OnOff="00000800" C_ay_SetTime="00000801" C_tGainValue="00000802" C_tGainPhase="00000803"/>
+          </CommandList>
+          <Class name="Delay">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="4" NumberOfFixedControls="4"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="Time" fixedNrpn2="32769" fixedName3="Gain" fixedNrpn3="16386" fixedName4="180deg" fixedNrpn4="3"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" fixedValue4="0" delayCount="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+        <Process PositionX="0.46700000000000003" PositionY="0.24242424242424243" Index="15" Name="Delay" InNb="1" OutNb="1" ProcessId="515" NCount="268435457" MemoryDelay="3" nrpn="16">
+          <CommandList>
+            <Commands C_elay_OnOff="00001000" C_ay_SetTime="00001001" C_tGainValue="00001002" C_tGainPhase="00001003"/>
+          </CommandList>
+          <Class name="Delay">
+            <CountGroup count="1" TableId="-1">
+              <Preset>
+                <Count NumberOfPresets="1" NumberOfControls="4" NumberOfFixedControls="4"/>
+                <Controls fixedName1="ON/OFF" fixedNrpn1="0" fixedName2="Time" fixedNrpn2="32769" fixedName3="Gain" fixedNrpn3="16386" fixedName4="180deg" fixedNrpn4="3"/>
+                <Lists>
+                  <List name="(Last-Saved)" fixedValue1="1" fixedValue2="0" fixedValue3="14847" fixedValue4="0" delayCount="0"/>
+                </Lists>
+              </Preset>
+            </CountGroup>
+          </Class>
+        </Process>
+      </Processes>
+      <ProcessPinLabels>
+        <ProcessPinLabel Name="DSPIN0" IO="1" Channel="0" Node="4"/>
+        <ProcessPinLabel Name="DSPOUT0" IO="0" Channel="0" Node="5"/>
+        <ProcessPinLabel Name="DSPOUT1" IO="0" Channel="0" Node="6"/>
+        <ProcessPinLabel Name="DSPIN1" IO="1" Channel="0" Node="11"/>
+        <ProcessPinLabel Name="DSPOUT2" IO="0" Channel="0" Node="12"/>
+        <ProcessPinLabel Name="DSPOUT3" IO="0" Channel="0" Node="13"/>
+      </ProcessPinLabels>
+    </DSP>
+    <DSP Index="2" PositionX="0.30000001192092896" PositionY="0.15000000596046448" ModuleId="0" Name="DSP" nrpn="2">
+      <ProcessConnections/>
+      <Processes/>
+      <ProcessPinLabels/>
+    </DSP>
+    <DSP Index="3" PositionX="0.10000000149011612" PositionY="0.40000000596046448" ModuleId="0" Name="DSP" nrpn="3">
+      <ProcessConnections/>
+      <Processes/>
+      <ProcessPinLabels/>
+    </DSP>
+    <DSP Index="4" PositionX="0.30000001192092896" PositionY="0.40000000596046448" ModuleId="0" Name="DSP" nrpn="4">
+      <ProcessConnections/>
+      <Processes/>
+      <ProcessPinLabels/>
+    </DSP>
+  </DSPs>
+  <DSPConnections/>
+  <PinLabels>
+    <PinLabel Name="DAAD0L" IO="1" Channel="0" Node="1"/>
+    <PinLabel Name="DABD0L" IO="0" Channel="0" Node="1"/>
+    <PinLabel Name="DAAD0R" IO="1" Channel="1" Node="1"/>
+    <PinLabel Name="DABD0R" IO="0" Channel="1" Node="1"/>
+    <PinLabel Name="DABD1L" IO="0" Channel="2" Node="1"/>
+    <PinLabel Name="DABD1R" IO="0" Channel="3" Node="1"/>
+  </PinLabels>
+  <ProjectSettings Chip="0" Sampling="1" MemorySize="256" ProjectWitdh="1920" ProjectHeight="1080" Directory="."/>
+</DREAM_DSPDESIGNER_Configuration>

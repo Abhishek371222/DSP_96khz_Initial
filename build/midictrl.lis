@@ -1,0 +1,1245 @@
+P16
+00000	----
+00000			.area text(ROM,REL,CON)
+		;*******************************************************************
+		;* Atmel P16 ANSI C Code Generation	Version M-1.8 (Mar 13,2005)
+		;*******************************************************************
+		$CASE
+			PUBLIC _dspDesigner_InitNrpnFunction
+00000		_dspDesigner_InitNrpnFunction
+		; #include <system.h>
+		; #include "dspDesigner.h"
+		; #include "midictrl.h"
+		; 
+		; extern void Send( UCHAR data );	// function to send MIDI data is defined by application firmware (e.g. USB or UART)
+		; 
+		; PTR32 nrpnFunctionPtrTable[NBDSPINITIALIZED];
+		; 
+		; void dspDesigner_InitNrpnFunction( void )
+		; {
+		; 	nrpnFunctionPtrTable[0] = _cptr32( dsp1NrpnHandler );
+00000	FBD0		DLA	DR3,_dsp1NrpnHandler
+	0000 RE
+00002	D148		LI R1,_nrpnFunctionPtrTable
+	0021 R
+00004	CE91 		STX R6,DP0+R1+1
+00005	CF90 		STX R7,DP0+R1
+		
+00006	D5C8 		XRET 0
+			PUBLIC _dspDesigner_HandleNRPN
+		;    freeChannel -> BP-4
+		;      processId -> BP-3
+		;   nrpnFunction -> BP-2
+		;         format -> BP+6
+		;              v -> BP+4
+		;           nrpn -> BP+3
+		;             ch -> BP+2
+00007		_dspDesigner_HandleNRPN
+00007	C04C		SXSP  4
+	0004 
+		; 
+		; }
+		; typedef WORD (*NrpnFunctionPtr)(WORD, WORD, WORD, DWORD, WORD);
+		; 
+		; SysEx sysExData;
+		; 
+		; /* -----------------------------------------------------
+		;  * handle MIDI NRPN parameter control
+		;  * return 0, if NRPN not handled, else NRPN is handled
+		;  */ 
+		; WORD dspDesigner_HandleNRPN( WORD ch, WORD nrpn, DWORD v, WORD format )
+		; { 
+		; 
+		; 	PTR32 nrpnFunction;
+		; 	WORD processId;
+		; 	WORD freeChannel = 0xfff0;	//bit fields of free channel, '1':free channel, '0':DSP designer midi message channel
+00009	D748		LI R7,-16
+	FFF0 
+0000B	830D 		LW	R3,BP
+0000C	2B04 		SBI	R3,4
+0000D	CFB0 		STX	R7,DP0+R3
+		; 
+		; 	// return if nrpn is not mapped
+		; 	if (nrpn == 0xFFFF) return 0;
+0000E	C7B7 		LX	R7,DP0+R3+7
+0000F	D749		CPI R7,-1
+	FFFF 
+00011	E302 		JNZ L12
+00012	0000 		LI R0,0
+00013	7834 		SJMP	L11
+		
+00014		L12
+		; 
+		; 	if ( ( freeChannel & (1<<ch) ) || (ch > 15 ) )  // MIDI channel connected to a DSP used in the design?
+00014	830D 		LW	R3,BP
+00015	2B04 		SBI	R3,4
+00016	C7B6 		LX	R7,DP0+R3+6
+00017	0601 		LI R6,1
+00018	FE9F 		SHL R6,R7
+00019	C7B0 		LX	R7,DP0+R3
+0001A	9F06 		AND R7,R6
+0001B	BF04 		JRNZ	R7,L16
+0001C	C6B6 		LX	R6,DP0+R3+6
+0001D	0E0F 		CPI	R6,15
+0001E	E103 		JB L14
+0001F	E202 		JZ L14
+		
+00020		L16
+		; 		return 0;
+00020	0000 		LI R0,0
+00021	7826 		SJMP L11
+		
+00022		L14
+		; 
+		; 	processId = nrpn>>8;
+00022	830D 		LW	R3,BP
+00023	2B04 		SBI	R3,4
+00024	C7B7 		LX	R7,DP0+R3+7
+00025	F7D8 		SHR R7,8
+00026	CFB1 		STX	R7,DP0+R3+1
+		; 
+		; 	nrpnFunction = nrpnFunctionPtrTable[ch];
+00027	C1B6 		LX	R1,DP0+R3+6
+00028	F191 		SHL	R1,1
+00029	D14A		ADI	R1,_nrpnFunctionPtrTable
+	0021 R
+0002B	FB81 		DLX	DR3,DP0+R1
+0002C	FBF7 		SWAP	DR3
+0002D	D3CE		STXS R6,BP-1
+	FFFF 
+0002F	D3CF		STXS R7,BP-2
+	FFFE 
+		; 	return dspNrpnHandlerCallback( nrpnFunction, nrpn, dsp[ch], processId, v, format );
+00031	C7BA 		LX	R7,DP0+R3+10
+00032	7E07 		XPUSH  R7
+00033	FBE2		DLXS	DR3,BP+4
+	0004 
+00035	FBF7 		SWAP	DR3
+00036	7E06 		XPUSH  R6
+00037	7E07 		XPUSH	R7
+00038	C7B1 		LX	R7,DP0+R3+1
+00039	7E07 		XPUSH  R7
+0003A	C1B6 		LX	R1,DP0+R3+6
+0003B	D14A		ADI	R1,_dsp
+	0000 RE
+0003D	C790 		LX R7,DP0+R1
+0003E	7E07 		XPUSH  R7
+0003F	C7B7 		LX	R7,DP0+R3+7
+00040	7E07 		XPUSH  R7
+00041	FBE2		DLXS	DR3,BP-2
+	FFFE 
+00043	FBF7 		SWAP	DR3
+00044	7E06 		XPUSH  R6
+00045	7E07 		XPUSH	R7
+00046	D7C8		XCALL _dspNrpnHandlerCallback
+	0000 RE
+		
+00048		L11
+00048	D5CD 		XRET 5
+00049	----
+00000			.area data(RAM,REL,CON)
+00000		L18	DS	1
+00001	----
+00000			.area idata(ROM,REL,CON)
+00000	FFFF 		DW	65535
+00001	----
+00001			.area data(RAM,REL,CON)
+00001			DS	1
+00002	----
+00001			.area idata(ROM,REL,CON)
+00001	FFFF 		DW	65535
+00002	----
+00002			.area data(RAM,REL,CON)
+00002			DS	1
+00003	----
+00002			.area idata(ROM,REL,CON)
+00002	FFFF 		DW	65535
+00003	----
+00003			.area data(RAM,REL,CON)
+00003			DS	1
+00004	----
+00003			.area idata(ROM,REL,CON)
+00003	FFFF 		DW	65535
+00004	----
+00004			.area data(RAM,REL,CON)
+00004			DS	1
+00005	----
+00004			.area idata(ROM,REL,CON)
+00004	FFFF 		DW	65535
+00005	----
+00005			.area data(RAM,REL,CON)
+00005			DS	1
+00006	----
+00005			.area idata(ROM,REL,CON)
+00005	FFFF 		DW	65535
+00006	----
+00006			.area data(RAM,REL,CON)
+00006			DS	1
+00007	----
+00006			.area idata(ROM,REL,CON)
+00006	FFFF 		DW	65535
+00007	----
+00007			.area data(RAM,REL,CON)
+00007			DS	1
+00008	----
+00007			.area idata(ROM,REL,CON)
+00007	FFFF 		DW	65535
+00008	----
+00008			.area data(RAM,REL,CON)
+00008			DS	1
+00009	----
+00008			.area idata(ROM,REL,CON)
+00008	FFFF 		DW	65535
+00009	----
+00009			.area data(RAM,REL,CON)
+00009			DS	1
+0000A	----
+00009			.area idata(ROM,REL,CON)
+00009	FFFF 		DW	65535
+0000A	----
+0000A			.area data(RAM,REL,CON)
+0000A			DS	1
+0000B	----
+0000A			.area idata(ROM,REL,CON)
+0000A	FFFF 		DW	65535
+0000B	----
+0000B			.area data(RAM,REL,CON)
+0000B			DS	1
+0000C	----
+0000B			.area idata(ROM,REL,CON)
+0000B	FFFF 		DW	65535
+0000C	----
+0000C			.area data(RAM,REL,CON)
+0000C			DS	1
+0000D	----
+0000C			.area idata(ROM,REL,CON)
+0000C	FFFF 		DW	65535
+0000D	----
+0000D			.area data(RAM,REL,CON)
+0000D			DS	1
+0000E	----
+0000D			.area idata(ROM,REL,CON)
+0000D	FFFF 		DW	65535
+0000E	----
+0000E			.area data(RAM,REL,CON)
+0000E			DS	1
+0000F	----
+0000E			.area idata(ROM,REL,CON)
+0000E	FFFF 		DW	65535
+0000F	----
+0000F			.area data(RAM,REL,CON)
+0000F			DS	1
+00010	----
+0000F			.area idata(ROM,REL,CON)
+0000F	FFFF 		DW	65535
+00010	----
+00010			.area data(RAM,REL,CON)
+00010		L19	DS	1
+00011	----
+00010			.area idata(ROM,REL,CON)
+00010	0000 		DW	0
+00011	----
+00011			.area data(RAM,REL,CON)
+00011			DS	1
+00012	----
+00011			.area idata(ROM,REL,CON)
+00011	0000 		DW	0
+00012	----
+00012			.area data(RAM,REL,CON)
+00012			DS	1
+00013	----
+00012			.area idata(ROM,REL,CON)
+00012	0000 		DW	0
+00013	----
+00013			.area data(RAM,REL,CON)
+00013			DS	1
+00014	----
+00013			.area idata(ROM,REL,CON)
+00013	0000 		DW	0
+00014	----
+00014			.area data(RAM,REL,CON)
+00014			DS	1
+00015	----
+00014			.area idata(ROM,REL,CON)
+00014	0000 		DW	0
+00015	----
+00015			.area data(RAM,REL,CON)
+00015			DS	1
+00016	----
+00015			.area idata(ROM,REL,CON)
+00015	0000 		DW	0
+00016	----
+00016			.area data(RAM,REL,CON)
+00016			DS	1
+00017	----
+00016			.area idata(ROM,REL,CON)
+00016	0000 		DW	0
+00017	----
+00017			.area data(RAM,REL,CON)
+00017			DS	1
+00018	----
+00017			.area idata(ROM,REL,CON)
+00017	0000 		DW	0
+00018	----
+00018			.area data(RAM,REL,CON)
+00018			DS	1
+00019	----
+00018			.area idata(ROM,REL,CON)
+00018	0000 		DW	0
+00019	----
+00019			.area data(RAM,REL,CON)
+00019			DS	1
+0001A	----
+00019			.area idata(ROM,REL,CON)
+00019	0000 		DW	0
+0001A	----
+0001A			.area data(RAM,REL,CON)
+0001A			DS	1
+0001B	----
+0001A			.area idata(ROM,REL,CON)
+0001A	0000 		DW	0
+0001B	----
+0001B			.area data(RAM,REL,CON)
+0001B			DS	1
+0001C	----
+0001B			.area idata(ROM,REL,CON)
+0001B	0000 		DW	0
+0001C	----
+0001C			.area data(RAM,REL,CON)
+0001C			DS	1
+0001D	----
+0001C			.area idata(ROM,REL,CON)
+0001C	0000 		DW	0
+0001D	----
+0001D			.area data(RAM,REL,CON)
+0001D			DS	1
+0001E	----
+0001D			.area idata(ROM,REL,CON)
+0001D	0000 		DW	0
+0001E	----
+0001E			.area data(RAM,REL,CON)
+0001E			DS	1
+0001F	----
+0001E			.area idata(ROM,REL,CON)
+0001E	0000 		DW	0
+0001F	----
+0001F			.area data(RAM,REL,CON)
+0001F			DS	1
+00020	----
+0001F			.area idata(ROM,REL,CON)
+0001F	0000 		DW	0
+00020	----
+00020			.area data(RAM,REL,CON)
+			PUBLIC _dspDesigner_HandleMidiEvent
+00020	----
+00049			.area text(ROM,REL,CON)
+		;        nrpnTmp -> BP-11
+		;       nrpnData -> BP-10
+		;             b3 -> BP-8
+		;     sysExIndex -> BP-7
+		;             ch -> BP-6
+		;             b2 -> BP-5
+		;        SX_data -> BP-4
+		;            cin -> BP-1
+		;             Ev -> BP+2
+00049		_dspDesigner_HandleMidiEvent
+00049	C04C		SXSP  11
+	000B 
+		; 
+		; }
+		; 
+		; WORD dspDesigner_HandleMidiEvent( DWORD Ev )
+		; {
+		; 	WORD cin,ch,b2,b3;
+		; 	int sysExIndex;
+		; 	DWORD nrpnData;
+		; 	WORD SX_data[3];
+		; 	static WORD nrpn[16] = {	//NRPN number, initialized with 0xFFFF = undefined
+		; 		0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,
+		; 		0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF,0xFFFF };
+		; 	static WORD nrpn_val[16] = { 0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0 };	//NRPN value
+		; 	WORD nrpnTmp;
+		; 
+		; 	//d = | code | byte1 | byte2 | byte3 |
+		; 	cin=(Ev>>24)&0x0F;	//code index number
+0004B	0718 		LI R7,24
+0004C	FAE2		DLXS	DR2,BP+2
+	0002 
+0004E	FAF7 		SWAP	DR2
+0004F	F20F 		DSHR	DR2,R7
+			 
+			 
+00050	FBF0		DLIS	DR3,15
+	000F 
+00052	FA23 		DAND	DR2,DR3
+00053	830D 		LW	R3,BP
+00054	2B0B 		SBI	R3,11
+00055	CCBA 		STX	R4,DP0+R3+10
+		; 	ch=(Ev>>16)&0x0F;	//MIDI channel (0..15)
+00056	0710 		LI R7,16
+00057	FAE2		DLXS	DR2,BP+2
+	0002 
+00059	FAF7 		SWAP	DR2
+0005A	F20F 		DSHR	DR2,R7
+			 
+			 
+0005B	0700 		LI R7,0
+0005C	FA23 		DAND	DR2,DR3
+0005D	CCB5 		STX	R4,DP0+R3+5
+		; 	b2=(Ev>>8)&0x7F;	//MIDI byte 2
+0005E	0708 		LI R7,8
+0005F	FAE2		DLXS	DR2,BP+2
+	0002 
+00061	FAF7 		SWAP	DR2
+00062	F20F 		DSHR	DR2,R7
+			 
+			 
+00063	FBF0		DLIS	DR3,127
+	007F 
+00065	FA23 		DAND	DR2,DR3
+00066	CCB6 		STX	R4,DP0+R3+6
+		; 	b3=Ev&0x7F;			//MIDI byte 3
+00067	FAE2		DLXS	DR2,BP+2
+	0002 
+00069	FAF7 		SWAP	DR2
+0006A	FA23 		DAND	DR2,DR3
+0006B	CCB3 		STX	R4,DP0+R3+3
+		; 
+		; 	if( cin==0xB )	//control change?
+0006C	C7BA 		LX	R7,DP0+R3+10
+0006D	0F0B 		CPI R7,11
+0006E	E37B 		JNZ	L31
+		; 	{
+		; 		if( b2==98 )	//NRPN LSB?
+0006F	C7B6 		LX	R7,DP0+R3+6
+00070	0F62 		CPI R7,98
+00071	E30F 		JNZ L22
+		; 		{
+		; 			nrpn[ch]=(nrpn[ch]&0xFF00)|b3;
+00072	C1B5 		LX	R1,DP0+R3+5
+00073	D14A		ADI	R1,L18
+	0000 R
+00075	C7B3 		LX	R7,DP0+R3+3
+00076	C590 		LX R5,DP0+R1
+00077	D54B		ANI R5,-256
+	FF00 
+00079	A507 		OR R5,R7
+0007A	CD90 		STX R5,DP0+R1
+		; 			nrpn_val[ch]=0;
+0007B	C1B5 		LX	R1,DP0+R3+5
+0007C	D14A		ADI	R1,L19
+	0010 R
+0007E	0700 		LI R7,0
+0007F	CF90 		STX R7,DP0+R1
+		; 		}
+00080	7869 		SJMP	L31
+		
+00081		L22
+		; 		else if( b2==99 ) 	//NRPN MSB?
+00081	830D 		LW	R3,BP
+00082	2B0B 		SBI	R3,11
+00083	C7B6 		LX	R7,DP0+R3+6
+00084	0F63 		CPI R7,99
+00085	E30F 		JNZ L24
+		; 		{
+		; 			nrpn[ch]=(nrpn[ch]&0x00FF)|b3<<8;
+00086	C1B5 		LX	R1,DP0+R3+5
+00087	D14A		ADI	R1,L18
+	0000 R
+00089	C7B3 		LX	R7,DP0+R3+3
+0008A	F798 		SHL R7,8
+0008B	C590 		LX R5,DP0+R1
+0008C	1DFF 		ANI R5,255
+0008D	A507 		OR R5,R7
+0008E	CD90 		STX R5,DP0+R1
+		; 			nrpn_val[ch]=0;
+0008F	C1B5 		LX	R1,DP0+R3+5
+00090	D14A		ADI	R1,L19
+	0010 R
+00092	0700 		LI R7,0
+00093	CF90 		STX R7,DP0+R1
+		; 		}
+00094	7855 		SJMP	L31
+		
+00095		L24
+		; 		else if( b2==100 || b2==101 )	//RPN LSB or MSB?
+00095	D2CF		LXS R7,BP-5
+	FFFB 
+00097	0F64 		CPI R7,100
+00098	E202 		JZ L28
+00099	0F65 		CPI R7,101
+0009A	E30E 		JNZ L26
+		
+0009B		L28
+		; 		{
+		; 			nrpn[ch]=0xFFFF;	//clear NRPN
+0009B	830D 		LW	R3,BP
+0009C	2B0B 		SBI	R3,11
+0009D	C1B5 		LX	R1,DP0+R3+5
+0009E	D14A		ADI	R1,L18
+	0000 R
+000A0	D748		LI R7,-1
+	FFFF 
+000A2	CF90 		STX R7,DP0+R1
+		; 			nrpn_val[ch]=0;
+000A3	C1B5 		LX	R1,DP0+R3+5
+000A4	D14A		ADI	R1,L19
+	0010 R
+000A6	0700 		LI R7,0
+000A7	CF90 		STX R7,DP0+R1
+		; 		}
+000A8	7841 		SJMP	L31
+		
+000A9		L26
+		; 		else if( b2==38 )	//data entry LSB?
+000A9	830D 		LW	R3,BP
+000AA	2B0B 		SBI	R3,11
+000AB	C7B6 		LX	R7,DP0+R3+6
+000AC	0F26 		CPI R7,38
+000AD	E30B 		JNZ L29
+		; 		{
+		; 			nrpn_val[ch]=(nrpn_val[ch]&0x7F00)|b3<<1;	//LSB
+000AE	C1B5 		LX	R1,DP0+R3+5
+000AF	D14A		ADI	R1,L19
+	0010 R
+000B1	C7B3 		LX	R7,DP0+R3+3
+000B2	F791 		SHL R7,1
+000B3	C590 		LX R5,DP0+R1
+000B4	D54B		ANI R5,32512
+	7F00 
+000B6	A507 		OR R5,R7
+000B7	CD90 		STX R5,DP0+R1
+		; 		}
+000B8	7831 		SJMP	L31
+		
+000B9		L29
+		; 		else if( b2==6 )	//data entry MSB?
+000B9	830D 		LW	R3,BP
+000BA	2B0B 		SBI	R3,11
+000BB	C7B6 		LX	R7,DP0+R3+6
+000BC	0F06 		CPI R7,6
+000BD	E32C 		JNZ	L31
+		; 		{
+		; 			nrpn_val[ch]=(nrpn_val[ch]&0x00FF)|b3<<8;	//MSB
+000BE	C1B5 		LX	R1,DP0+R3+5
+000BF	D14A		ADI	R1,L19
+	0010 R
+000C1	C7B3 		LX	R7,DP0+R3+3
+000C2	F798 		SHL R7,8
+000C3	C590 		LX R5,DP0+R1
+000C4	1DFF 		ANI R5,255
+000C5	A507 		OR R5,R7
+000C6	CD90 		STX R5,DP0+R1
+		; 			nrpnTmp = nrpn[ch];
+000C7	C1B5 		LX	R1,DP0+R3+5
+000C8	D14A		ADI	R1,L18
+	0000 R
+000CA	C790 		LX R7,DP0+R1
+000CB	CFB0 		STX	R7,DP0+R3
+		; 			if ( ( ((nrpnTmp&0xFF00)>>8) == 0xFF ) || ( (nrpnTmp&0xFF) == 0xFF ) ) // is undefined?
+000CC	D74B		ANI R7,-256
+	FF00 
+000CE	F7D8 		SHR R7,8
+000CF	0FFF 		CPI R7,255
+000D0	E204 		JZ L35
+000D1	C7B0 		LX	R7,DP0+R3
+000D2	1FFF 		ANI R7,255
+000D3	0FFF 		CPI R7,255
+000D4	E303 		JNZ L33
+		
+000D5		L35
+		; 				return 0;
+000D5	0000 		LI R0,0
+000D6	D0CE		LJMP L17
+	01EE R
+		
+000D8		L33
+		; 			return dspDesigner_HandleNRPN( ch, nrpnTmp, (DWORD)nrpn_val[ch], FORMAT_14BIT_PRECISION );
+000D8	0500 		LI	R5,0
+000D9	7E05 		XPUSH	R5
+000DA	830D 		LW	R3,BP
+000DB	2B0B 		SBI	R3,11
+000DC	C1B5 		LX	R1,DP0+R3+5
+000DD	D14A		ADI	R1,L19
+	0010 R
+000DF	C690 		LX	R6,DP0+R1
+000E0	7E06 		XPUSH  R6
+000E1	7E05 		XPUSH	R5
+000E2	C7B0 		LX	R7,DP0+R3
+000E3	7E07 		XPUSH  R7
+000E4	C7B5 		LX	R7,DP0+R3+5
+000E5	7E07 		XPUSH  R7
+000E6	D7C8		XCALL _dspDesigner_HandleNRPN
+	0007 R
+000E8	D0CE		LJMP L17
+	01EE R
+		
+000EA		L31
+		
+		
+		
+		
+		; 		}
+		; 	}
+		
+		; 
+		; 	if ( cin == 0x4 ) // SysEx Continue
+000EA	830D 		LW	R3,BP
+000EB	2B0B 		SBI	R3,11
+000EC	C7BA 		LX	R7,DP0+R3+10
+000ED	0F04 		CPI R7,4
+000EE	E346 		JNZ	L36
+		; 	{
+		; 		SX_data[0] = (Ev>>16)&0xFF;
+000EF	0710 		LI R7,16
+000F0	FAE2		DLXS	DR2,BP+2
+	0002 
+000F2	FAF7 		SWAP	DR2
+000F3	F20F 		DSHR	DR2,R7
+			 
+			 
+000F4	FBF0		DLIS	DR3,255
+	00FF 
+000F6	FA23 		DAND	DR2,DR3
+000F7	CCB7 		STX	R4,DP0+R3+7
+		; 		SX_data[1] = (Ev>>8)&0xFF;
+000F8	0708 		LI R7,8
+000F9	FAE2		DLXS	DR2,BP+2
+	0002 
+000FB	FAF7 		SWAP	DR2
+000FC	F20F 		DSHR	DR2,R7
+			 
+			 
+000FD	0700 		LI R7,0
+000FE	FA23 		DAND	DR2,DR3
+000FF	CCB8 		STX	R4,DP0+R3+8
+		; 		SX_data[2] = (Ev&0xFF);
+00100	FAE2		DLXS	DR2,BP+2
+	0002 
+00102	FAF7 		SWAP	DR2
+00103	FA23 		DAND	DR2,DR3
+00104	CCB9 		STX	R4,DP0+R3+9
+		; 
+		; 		if (SX_data[0] == 0xF0)
+00105	C7B7 		LX	R7,DP0+R3+7
+00106	0FF0 		CPI R7,240
+00107	E303 		JNZ L40
+		; 			sysExData.pnt = 0;
+00108	0700 		LI R7,0
+00109	FF90		STXA	R7,DP0,_sysExData
+	0000 R
+		
+0010B		L40
+		; 		if (sysExData.pnt >= SYSEX_SIZE-3) return 0;
+0010B	FE80		LXA	R6,DP0,_sysExData
+	0000 R
+0010D	0E1D 		CPI	R6,29
+0010E	E103 		JB L42
+0010F	0000 		LI R0,0
+00110	D0CE		LJMP L17
+	01EE R
+		
+00112		L42
+		; 		sysExData.Buffer[sysExData.pnt++] = SX_data[0];
+00112	D148		LI R1,_sysExData
+	0000 R
+00114	C790 		LX R7,DP0+R1
+00115	8607 		LW R6,R7
+00116	1601 		ADI R6,1
+00117	CE90 		STX R6,DP0+R1
+00118	8107 		LW R1,R7
+00119	D14A		ADI	R1,_sysExData+1
+	0001 R
+0011B	830D 		LW	R3,BP
+0011C	2B0B 		SBI	R3,11
+0011D	C7B7 		LX	R7,DP0+R3+7
+0011E	CF90 		STX R7,DP0+R1
+		; 		sysExData.Buffer[sysExData.pnt++] = SX_data[1];
+0011F	D148		LI R1,_sysExData
+	0000 R
+00121	C790 		LX R7,DP0+R1
+00122	8607 		LW R6,R7
+00123	1601 		ADI R6,1
+00124	CE90 		STX R6,DP0+R1
+00125	8107 		LW R1,R7
+00126	D14A		ADI	R1,_sysExData+1
+	0001 R
+00128	C7B8 		LX	R7,DP0+R3+8
+00129	CF90 		STX R7,DP0+R1
+		; 		sysExData.Buffer[sysExData.pnt++] = SX_data[2];
+0012A	D148		LI R1,_sysExData
+	0000 R
+0012C	C790 		LX R7,DP0+R1
+0012D	8607 		LW R6,R7
+0012E	1601 		ADI R6,1
+0012F	CE90 		STX R6,DP0+R1
+00130	8107 		LW R1,R7
+00131	D14A		ADI	R1,_sysExData+1
+	0001 R
+00133	C7B9 		LX	R7,DP0+R3+9
+00134	CF90 		STX R7,DP0+R1
+		; 	}
+		
+00135		L36
+		; 	if ( cin >= 0x5 && cin <= 0x7 ) // SysEx End.
+00135	830D 		LW	R3,BP
+00136	2B0B 		SBI	R3,11
+00137	C6BA 		LX	R6,DP0+R3+10
+00138	0E05 		CPI	R6,5
+00139	E002 		JAE	$+3
+0013A	D0CE		LJMP	L69
+	01ED R
+0013C	0707 		LI R7,7
+0013D	8F06 		CMP R7,R6
+0013E	E002 		JAE	$+3
+0013F	D0CE		LJMP	L69
+	01ED R
+		; 	{
+		; 		SX_data[0] = (Ev>>16)&0xFF;
+00141	0710 		LI R7,16
+00142	FAE2		DLXS	DR2,BP+2
+	0002 
+00144	FAF7 		SWAP	DR2
+00145	F20F 		DSHR	DR2,R7
+			 
+			 
+00146	FBF0		DLIS	DR3,255
+	00FF 
+00148	FA23 		DAND	DR2,DR3
+00149	CCB7 		STX	R4,DP0+R3+7
+		; 		SX_data[1] = (Ev>>8)&0xFF;
+0014A	0708 		LI R7,8
+0014B	FAE2		DLXS	DR2,BP+2
+	0002 
+0014D	FAF7 		SWAP	DR2
+0014E	F20F 		DSHR	DR2,R7
+			 
+			 
+0014F	0700 		LI R7,0
+00150	FA23 		DAND	DR2,DR3
+00151	CCB8 		STX	R4,DP0+R3+8
+		; 		SX_data[2] = (Ev&0xFF);
+00152	FAE2		DLXS	DR2,BP+2
+	0002 
+00154	FAF7 		SWAP	DR2
+00155	FA23 		DAND	DR2,DR3
+00156	CCB9 		STX	R4,DP0+R3+9
+		; 		if (sysExData.pnt >= SYSEX_SIZE-1) return 0;
+00157	FE80		LXA	R6,DP0,_sysExData
+	0000 R
+00159	0E1F 		CPI	R6,31
+0015A	E103 		JB L53
+0015B	0000 		LI R0,0
+0015C	D0CE		LJMP L17
+	01EE R
+		
+0015E		L53
+		; 		sysExData.Buffer[sysExData.pnt++] = SX_data[0];
+0015E	D148		LI R1,_sysExData
+	0000 R
+00160	C790 		LX R7,DP0+R1
+00161	8607 		LW R6,R7
+00162	1601 		ADI R6,1
+00163	CE90 		STX R6,DP0+R1
+00164	8107 		LW R1,R7
+00165	D14A		ADI	R1,_sysExData+1
+	0001 R
+00167	830D 		LW	R3,BP
+00168	2B0B 		SBI	R3,11
+00169	C7B7 		LX	R7,DP0+R3+7
+0016A	CF90 		STX R7,DP0+R1
+		; 		if (cin >= 6)
+0016B	C6BA 		LX	R6,DP0+R3+10
+0016C	0E06 		CPI	R6,6
+0016D	E112 		JB L56
+		; 		{
+		; 			if (sysExData.pnt >= SYSEX_SIZE-1) return 0;
+0016E	FE80		LXA	R6,DP0,_sysExData
+	0000 R
+00170	0E1F 		CPI	R6,31
+00171	E102 		JB L58
+00172	0000 		LI R0,0
+00173	787A 		SJMP	L17
+		
+00174		L58
+		; 			sysExData.Buffer[sysExData.pnt++] = SX_data[1];
+00174	D148		LI R1,_sysExData
+	0000 R
+00176	C790 		LX R7,DP0+R1
+00177	8607 		LW R6,R7
+00178	1601 		ADI R6,1
+00179	CE90 		STX R6,DP0+R1
+0017A	8107 		LW R1,R7
+0017B	D14A		ADI	R1,_sysExData+1
+	0001 R
+0017D	D2CF		LXS R7,BP-3
+	FFFD 
+0017F	CF90 		STX R7,DP0+R1
+		; 		}
+		
+00180		L56
+		; 		if (cin == 7)
+00180	D2CF		LXS R7,BP-1
+	FFFF 
+00182	0F07 		CPI R7,7
+00183	E312 		JNZ L62
+		; 		{
+		; 			if (sysExData.pnt >= SYSEX_SIZE-1) return 0;
+00184	FE80		LXA	R6,DP0,_sysExData
+	0000 R
+00186	0E1F 		CPI	R6,31
+00187	E102 		JB L64
+00188	0000 		LI R0,0
+00189	7864 		SJMP	L17
+		
+0018A		L64
+		; 			sysExData.Buffer[sysExData.pnt++] = SX_data[2];
+0018A	D148		LI R1,_sysExData
+	0000 R
+0018C	C790 		LX R7,DP0+R1
+0018D	8607 		LW R6,R7
+0018E	1601 		ADI R6,1
+0018F	CE90 		STX R6,DP0+R1
+00190	8107 		LW R1,R7
+00191	D14A		ADI	R1,_sysExData+1
+	0001 R
+00193	D2CF		LXS R7,BP-2
+	FFFE 
+00195	CF90 		STX R7,DP0+R1
+		; 		}
+		
+00196		L62
+		; 		switch(sysExData.Buffer[SYSEX_CMD])
+00196	FF80		LXA	R7,DP0,_sysExData+1+4
+	0005 R
+00198	0F3D 		CPI R7,61
+00199	E353 		JNZ	L69
+0019A		L72
+		
+		; 		{
+		
+		; 			case 0x3D:
+		; 				b2 = sysExData.Buffer[SYSEX_NRPN_BASE+SYSEX_NRPN_COUNT];
+0019A	D148		LI	R1,_sysExData
+	0000 R
+0019C	C799 		LX	R7,DP0+R1+9
+0019D	D3CF		STXS R7,BP-5
+	FFFB 
+		; 				if( b2 > 4 ) return 0;
+0019F	0F04 		CPI	R7,4
+001A0	E103 		JB L75
+001A1	E202 		JZ L75
+001A2	0000 		LI R0,0
+001A3	784A 		SJMP	L17
+		
+001A4		L75
+		; 				for( sysExIndex = b2, nrpnData = 0;; sysExIndex-- )
+001A4	830D 		LW	R3,BP
+001A5	2B0B 		SBI	R3,11
+001A6	C7B6 		LX	R7,DP0+R3+6
+001A7	CFB4 		STX	R7,DP0+R3+4
+001A8	FB63 		DXOR	DR3,DR3
+001A9	D3CE		STXS R6,BP-9
+	FFF7 
+001AB	D3CF		STXS R7,BP-10
+	FFF6 
+		
+001AD		L77
+		; 				{
+		; 					nrpnData |= (DWORD)sysExData.Buffer[SYSEX_NRPN_BASE+SYSEX_NRPN_DATA+b2-sysExIndex];
+001AD	830D 		LW	R3,BP
+001AE	2B0B 		SBI	R3,11
+001AF	C7B4 		LX	R7,DP0+R3+4
+001B0	C1B6 		LX	R1,DP0+R3+6
+001B1	1109 		ADI	R1,9
+001B2	A907 		SUB	R1,R7
+001B3	D14A		ADI	R1,_sysExData+1
+	0001 R
+001B5	C690 		LX	R6,DP0+R1
+001B6	0700 		LI R7,0
+001B7	FAE2		DLXS	DR2,BP-10
+	FFF6 
+001B9	FAF7 		SWAP	DR2
+001BA	FA53 		DOR	DR2,DR3
+001BB	D3CC		STXS R4,BP-9
+	FFF7 
+001BD	D3CD		STXS R5,BP-10
+	FFF6 
+		; 					if (sysExIndex <= 1)
+001BF	0401 		LI R4,1
+001C0	C5B4 		LX	R5,DP0+R3+4
+001C1	8C05 		CMP	R4,R5
+001C2	FCE7		JBS	L82
+	0001 
+			 
+			 
+			 
+			 
+		; 						break;
+001C4	780F 		SJMP L79
+		
+001C5		L82
+001C5	0707 		LI R7,7
+001C6	FAE2		DLXS	DR2,BP-10
+	FFF6 
+001C8	FAF7 		SWAP	DR2
+001C9	F22F 		DSHL	DR2,R7
+			 
+			 
+001CA	D3CC		STXS R4,BP-9
+	FFF7 
+001CC	D3CD		STXS R5,BP-10
+	FFF6 
+		
+001CE	830D 		LW	R3,BP
+001CF	2B0B 		SBI	R3,11
+001D0	C7B4 		LX	R7,DP0+R3+4
+001D1	2F01 		SBI R7,1
+001D2	CFB4 		STX	R7,DP0+R3+4
+001D3	78D9 		SJMP	L77
+		
+001D4		L79
+		; 					nrpnData <<= (DWORD)7;
+		; 				}
+		; 				ch = sysExData.Buffer[SYSEX_NRPN_BASE+SYSEX_NRPN_CHANNEL];
+001D4	D148		LI	R1,_sysExData
+	0000 R
+001D6	C796 		LX	R7,DP0+R1+6
+001D7	830D 		LW	R3,BP
+001D8	2B0B 		SBI	R3,11
+001D9	CFB5 		STX	R7,DP0+R3+5
+		; 				nrpnTmp = (sysExData.Buffer[SYSEX_NRPN_BASE+SYSEX_NRPN_HI]<<8) | sysExData.Buffer[SYSEX_NRPN_BASE+SYSEX_NRPN_LO];
+001DA	C798 		LX	R7,DP0+R1+8
+001DB	C697 		LX	R6,DP0+R1+7
+001DC	F698 		SHL R6,8
+001DD	A607 		OR R6,R7
+001DE	CEB0 		STX	R6,DP0+R3
+		; 				return dspDesigner_HandleNRPN( ch, nrpnTmp, nrpnData, FORMAT_28BIT_PRECISION );
+001DF	C14C		XPUSHI 1
+	0001 
+001E1	FBE2		DLXS	DR3,BP-10
+	FFF6 
+001E3	FBF7 		SWAP	DR3
+001E4	7E06 		XPUSH  R6
+001E5	7E07 		XPUSH	R7
+001E6	C7B0 		LX	R7,DP0+R3
+001E7	7E07 		XPUSH  R7
+001E8	C7B5 		LX	R7,DP0+R3+5
+001E9	7E07 		XPUSH  R7
+001EA	D7C8		XCALL _dspDesigner_HandleNRPN
+	0007 R
+001EC	7801 		SJMP L17
+		
+		; 				break;
+		; 			default: break; 
+		
+001ED		L69
+		; 		}
+		; 	}
+		
+		; 	return 0;
+001ED	0000 		LI R0,0
+		
+001EE		L17
+001EE	D5CA 		XRET 2
+			PUBLIC _dichotomicSearch
+		;    lastElement -> BP-6
+		;            max -> BP-5
+		;            min -> BP-4
+		;         oldMid -> BP-3
+		;   pointedValue -> BP-2
+		;            mid -> BP-1
+		;  valueToSearch -> BP+7
+		;       tableLen -> BP+6
+		;      itemIndex -> BP+5
+		;        rowSize -> BP+4
+		;          table -> BP+2
+001EF		_dichotomicSearch
+001EF	C04C		SXSP  6
+	0006 
+		; }
+		; 
+		; WORD dichotomicSearch( PTR32 table, WORD rowSize, WORD itemIndex, WORD tableLen, WORD valueToSearch )
+		; {
+		; 
+		; 	WORD min, max, mid, oldMid, pointedValue, lastElement;
+		; 
+		; 	if (!tableLen) return -1;
+001F1	D2CF		LXS R7,BP+6
+	0006 
+001F3	BF04 		JRNZ	R7,L91
+001F4	D048		LI R0,-1
+	FFFF 
+001F6	D0CE		LJMP L90
+	0281 R
+		
+001F8		L91
+		; 
+		; 	lastElement	= _rdxtmemEx(table+(tableLen-1)*rowSize+itemIndex);
+001F8	830D 		LW	R3,BP
+001F9	2B06 		SBI	R3,6
+001FA	C6BA 		LX	R6,DP0+R3+10
+001FB	C7BC 		LX	R7,DP0+R3+12
+001FC	2F01 		SBI R7,1
+001FD	D4CE 		UMUL R6
+001FE	8607 		LW R6,R7
+001FF	0700 		LI R7,0
+00200	FAE2		DLXS	DR2,BP+2
+	0002 
+00202	FAF7 		SWAP	DR2
+00203	FA43 		DADD	DR2,DR3
+00204	C7BB 		LX	R7,DP0+R3+11
+00205	8607 		LW R6,R7
+00206	0700 		LI R7,0
+00207	FA43 		DADD	DR2,DR3
+00208	F8A2 		LXI	R0,DR2
+00209	C8B0 		STX	R0,DP0+R3
+		; 	// Special case for 1st and Last element
+		; 	if (valueToSearch == lastElement )
+0020A	8700 		LW	R7,R0
+0020B	C6BD 		LX	R6,DP0+R3+13
+0020C	8E07 		CMP R6,R7
+0020D	E304 		JNZ L93
+		; 		return tableLen-1;
+0020E	C7BC 		LX	R7,DP0+R3+12
+0020F	8007 		LW R0,R7
+00210	2801 		SBI R0,1
+00211	786F 		SJMP	L90
+		
+00212		L93
+		; 	if ( (valueToSearch>>8) > (lastElement>>8) )
+00212	830D 		LW	R3,BP
+00213	2B06 		SBI	R3,6
+00214	C7B0 		LX	R7,DP0+R3
+00215	F7D8 		SHR R7,8
+00216	C6BD 		LX	R6,DP0+R3+13
+00217	F6D8 		SHR R6,8
+00218	8E07 		CMP R6,R7
+00219	E104 		JB L95
+0021A	E203 		JZ L95
+		; 		return -1; // probably in custom function implementation
+0021B	D048		LI R0,-1
+	FFFF 
+0021D	7863 		SJMP	L90
+		
+0021E		L95
+		; 	if ( valueToSearch == _rdxtmemEx(table+itemIndex) )
+0021E	830D 		LW	R3,BP
+0021F	2B06 		SBI	R3,6
+00220	C6BB 		LX	R6,DP0+R3+11
+00221	0700 		LI R7,0
+00222	FAE2		DLXS	DR2,BP+2
+	0002 
+00224	FAF7 		SWAP	DR2
+00225	FA43 		DADD	DR2,DR3
+00226	F8A2 		LXI	R0,DR2
+00227	C6BD 		LX	R6,DP0+R3+13
+00228	8E00 		CMP R6,R0
+00229	E302 		JNZ L97
+		; 		return 0;
+0022A	0000 		LI R0,0
+0022B	7855 		SJMP	L90
+		
+0022C		L97
+		; 
+		; 	for ( oldMid = min = 0, max = tableLen-1, mid = (max+min)>>1; ; mid = (max+min)>>1 )
+0022C	0700 		LI R7,0
+0022D	830D 		LW	R3,BP
+0022E	2B06 		SBI	R3,6
+0022F	CFB2 		STX	R7,DP0+R3+2
+00230	CFB3 		STX	R7,DP0+R3+3
+00231	C7BC 		LX	R7,DP0+R3+12
+00232	2F01 		SBI R7,1
+00233	CFB1 		STX	R7,DP0+R3+1
+00234	C7B2 		LX	R7,DP0+R3+2
+00235	C6B1 		LX	R6,DP0+R3+1
+00236	9607 		ADD R6,R7
+00237	F6D1 		SHR	R6,1
+00238	CEB5 		STX	R6,DP0+R3+5
+		
+00239		L99
+		; 	{
+		; 		pointedValue = _rdxtmemEx(table+mid*rowSize+itemIndex);
+00239	830D 		LW	R3,BP
+0023A	2B06 		SBI	R3,6
+0023B	C6BA 		LX	R6,DP0+R3+10
+0023C	C7B5 		LX	R7,DP0+R3+5
+0023D	D4CE 		UMUL R6
+0023E	8607 		LW R6,R7
+0023F	0700 		LI R7,0
+00240	FAE2		DLXS	DR2,BP+2
+	0002 
+00242	FAF7 		SWAP	DR2
+00243	FA43 		DADD	DR2,DR3
+00244	C7BB 		LX	R7,DP0+R3+11
+00245	8607 		LW R6,R7
+00246	0700 		LI R7,0
+00247	FA43 		DADD	DR2,DR3
+00248	F8A2 		LXI	R0,DR2
+00249	C8B4 		STX	R0,DP0+R3+4
+		; 		if ( valueToSearch == pointedValue )
+0024A	8700 		LW	R7,R0
+0024B	C6BD 		LX	R6,DP0+R3+13
+0024C	8E07 		CMP R6,R7
+0024D	E302 		JNZ L103
+		; 		{
+		; 			return (mid);
+0024E	C0B5 		LX	R0,DP0+R3+5
+0024F	7831 		SJMP	L90
+		
+00250		L103
+		; 		}
+		; 		else if ( valueToSearch < pointedValue )
+00250	830D 		LW	R3,BP
+00251	2B06 		SBI	R3,6
+00252	C7B4 		LX	R7,DP0+R3+4
+00253	C6BD 		LX	R6,DP0+R3+13
+00254	8E07 		CMP R6,R7
+00255	E003 		JAE L105
+		; 		{
+		; 			max = mid;
+00256	C7B5 		LX	R7,DP0+R3+5
+00257	CFB1 		STX	R7,DP0+R3+1
+		; 		}
+00258	7804 		SJMP L106
+		
+00259		L105
+		; 		else
+		; 		{
+		; 			min = mid;
+00259	830D 		LW	R3,BP
+0025A	2B06 		SBI	R3,6
+0025B	C7B5 		LX	R7,DP0+R3+5
+0025C	CFB2 		STX	R7,DP0+R3+2
+		; 		}
+		
+0025D		L106
+		; 
+		; 		if ( oldMid == mid )
+0025D	830D 		LW	R3,BP
+0025E	2B06 		SBI	R3,6
+0025F	C7B5 		LX	R7,DP0+R3+5
+00260	C6B3 		LX	R6,DP0+R3+3
+00261	8E07 		CMP R6,R7
+00262	E314 		JNZ L107
+		; 		{
+		; 			if ( valueToSearch > pointedValue )
+00263	C7B4 		LX	R7,DP0+R3+4
+00264	C6BD 		LX	R6,DP0+R3+13
+00265	8E07 		CMP R6,R7
+00266	E10B 		JB	L111
+00267	E20A 		JZ	L111
+		; 			{
+		; 				mid++;
+00268	C7B5 		LX	R7,DP0+R3+5
+00269	1701 		ADI R7,1
+0026A	CFB5 		STX	R7,DP0+R3+5
+		; 				if (mid>=tableLen)
+0026B	C7BC 		LX	R7,DP0+R3+12
+0026C	C0B5 		LX	R0,DP0+R3+5
+0026D	8807 		CMP	R0,R7
+0026E	E103 		JB L111
+		; 					return (1<<15) | mid;
+0026F	D04C		ORI R0,-32768
+	8000 
+00271	780F 		SJMP L90
+		
+00272		L111
+		; 			}
+		
+		; 			return (1<<15) | mid;
+00272	D2C8		LXS	R0,BP-1
+	FFFF 
+00274	D04C		ORI R0,-32768
+	8000 
+00276	780A 		SJMP L90
+		
+00277		L107
+00277	830D 		LW	R3,BP
+00278	2B06 		SBI	R3,6
+00279	C7B5 		LX	R7,DP0+R3+5
+0027A	CFB3 		STX	R7,DP0+R3+3
+		
+0027B	C7B2 		LX	R7,DP0+R3+2
+0027C	C6B1 		LX	R6,DP0+R3+1
+0027D	9607 		ADD R6,R7
+0027E	F6D1 		SHR	R6,1
+0027F	CEB5 		STX	R6,DP0+R3+5
+00280	78B8 		SJMP	L99
+		
+		
+00281		L90
+00281	D5CE 		XRET 6
+			PUBLIC _sendSysExMessage
+		;         id_val -> BP-1
+		;            msg -> BP+3
+		;             id -> BP+2
+00282		_sendSysExMessage
+00282	7D0E 		DECW	XSPL
+		; 		}
+		; 		oldMid = mid;
+		; 	}
+		; }
+		; 
+		; void sendSysExMessage (WORD id, unsigned char msg)
+		; {
+		; 	WORD id_val = ((id>>8) & 0x007f);
+00283	830D 		LW	R3,BP
+00284	2B01 		SBI	R3,1
+00285	C7B3 		LX	R7,DP0+R3+3
+00286	F7D8 		SHR R7,8
+00287	1F7F 		ANI R7,127
+00288	CFB0 		STX	R7,DP0+R3
+		; 
+		; 	Send( 0xF0 );
+00289	C14C		XPUSHI 240
+	00F0 
+0028B	D7C8		XCALL  _Send
+	0000 RE
+		; 	Send( 0 );
+0028D	C14C		XPUSHI 0
+	0000 
+0028F	D7C8		XCALL  _Send
+	0000 RE
+		; 	Send( 0x20 );
+00291	C14C		XPUSHI 32
+	0020 
+00293	D7C8		XCALL  _Send
+	0000 RE
+		; 	Send( 0 );
+00295	C14C		XPUSHI 0
+	0000 
+00297	D7C8		XCALL  _Send
+	0000 RE
+		; 	Send( id_val );
+00299	D2CF		LXS R7,BP-1
+	FFFF 
+0029B	7E07 		XPUSH  R7
+0029C	D7C8		XCALL  _Send
+	0000 RE
+		; 	Send( msg );
+0029E	D2CF		LXS R7,BP+3
+	0003 
+002A0	7E07 		XPUSH  R7
+002A1	D7C8		XCALL  _Send
+	0000 RE
+		; 	Send( 0xF7 );
+002A3	C14C		XPUSHI 247
+	00F7 
+002A5	D7C8		XCALL  _Send
+	0000 RE
+		
+002A7	D5CA 		XRET 2
+002A8	----
+00000			.area bss(RAM,REL,CON)
+			PUBLIC _sysExData
+00000		_sysExData	DS 33
+			PUBLIC _nrpnFunctionPtrTable
+00021		_nrpnFunctionPtrTable	DS 8
+			EXTRN _Send
+			EXTRN _dsp1NrpnHandler
+			EXTRN _dsp
+			EXTRN _dspNrpnHandlerCallback
+			EXTRN	__rdxtmemEx$R5R4$R1R2R3R4R5R6R7
+00029	----
+!0 error(s) 0 warning(s)

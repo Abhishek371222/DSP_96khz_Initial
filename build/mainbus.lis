@@ -1,0 +1,266 @@
+P16
+00000	----
+00000			.area text(ROM,REL,CON)
+		;*******************************************************************
+		;* Atmel P16 ANSI C Code Generation	Version M-1.8 (Mar 13,2005)
+		;*******************************************************************
+		$CASE
+			PUBLIC _OutBusOf
+		;            out -> BP+3
+		;          DSPid -> BP+2
+00000		_OutBusOf
+		; /* This file contains all dsp routing and initialization */
+		; #include <system.h>
+		; #include "dspDesigner.h"
+		; 
+		; WORD OutBusOf( WORD DSPid, WORD out ){ return( 0x80+((DSPid-0x30)<<3)+out ); }
+00000	830D 		LW	R3,BP
+00001	C7B3 		LX	R7,DP0+R3+3
+00002	C0B2 		LX	R0,DP0+R3+2
+00003	2830 		SBI	R0,48
+00004	F093 		SHL	R0,3
+00005	1080 		ADI	R0,128
+00006	9007 		ADD R0,R7
+		
+00007	D5CA 		XRET 2
+00008	----
+00008			.area text(ROM,REL,CON)
+			PUBLIC _dspRouting_In
+00008	----
+00000			.area const(ROM,REL,CON)
+00000	0070 	_dspRouting_In	DW	112
+00001	0071 		DW	113
+00002	0000 		DW	0
+00003	0000 		DW	0
+00004	0000 		DW	0
+00005	0000 		DW	0
+00006	0000 		DW	0
+00007	0000 		DW	0
+			PUBLIC _dspRouting_Out
+00008	0000 	_dspRouting_Out	DW	0
+00009	0001 		DW	1
+0000A	0002 		DW	2
+0000B	0003 		DW	3
+0000C	FFFF 		DW	65535
+0000D	FFFF 		DW	65535
+0000E	FFFF 		DW	65535
+0000F	FFFF 		DW	65535
+			PUBLIC _getBus
+00010	----
+00008			.area text(ROM,REL,CON)
+		;            bus -> BP+2
+00008		_getBus
+		; 
+		; WORD dsp[NBDSPINITIALIZED];
+		; 
+		; const WORD dspRouting_In[1][8] = 
+		; {
+		; 	{DAAD0L,DAAD0R,0,0,0,0,0,0}
+		; };
+		; 
+		; const WORD dspRouting_Out[1][8] = 
+		; {
+		; 	{DABD0L,DABD0R,DABD1L,DABD1R,-1,-1,-1,-1}
+		; };
+		; 
+		; WORD getBus( WORD bus )
+		; {
+		; 	if ( bus == -1 ) return -1;
+00008	D2CF		LXS R7,BP+2
+	0002 
+0000A	D749		CPI R7,-1
+	FFFF 
+0000C	E303 		JNZ L11
+0000D	D048		LI R0,-1
+	FFFF 
+0000F	7814 		SJMP L10
+		
+00010		L11
+		; 	if ( bus&(1<<15) )
+00010	830D 		LW	R3,BP
+00011	C7B2 		LX	R7,DP0+R3+2
+00012	D74B		ANI R7,-32768
+	8000 
+00014	B70D 		JRZ	R7,L13
+		; 		return OutBusOf( dsp[(bus>>4)&0xF], bus&0x7 );
+00015	C7B2 		LX	R7,DP0+R3+2
+00016	1F07 		ANI R7,7
+00017	7E07 		XPUSH  R7
+00018	C1B2 		LX	R1,DP0+R3+2
+00019	F1D4 		SHR	R1,4
+0001A	190F 		ANI	R1,15
+0001B	D14A		ADI	R1,_dsp
+	0000 R
+0001D	C790 		LX R7,DP0+R1
+0001E	7E07 		XPUSH  R7
+0001F	D7C8		XCALL _OutBusOf
+	0000 R
+00021	7802 		SJMP L10
+		
+00022		L13
+		; 	else
+		; 		return bus;
+00022	D2C8		LXS R0,BP+2
+	0002 
+		
+00024		L10
+00024	D5C9 		XRET 1
+			PUBLIC _dspDesigner_InitAndRoute
+		;       dspIndex -> BP-11
+		;           rout -> BP-10
+		;              i -> BP-2
+		;              j -> BP-1
+00025		_dspDesigner_InitAndRoute
+00025	C04C		SXSP  11
+	000B 
+		; }
+		; 
+		; void dspDesigner_InitAndRoute (void)
+		; {
+		; 
+		; 	WORD rout[8], i, j;
+		; 	WORD dspIndex = 0;
+00027	0700 		LI R7,0
+00028	D3CF		STXS R7,BP-11
+	FFF5 
+		; 	dsp[0] = dsp1InitAndRoute();
+0002A	D7C8		XCALL _dsp1InitAndRoute
+	0000 RE
+0002C	D148		LI R1,_dsp
+	0000 R
+0002E	C890 		STX R0,DP0+R1
+		; 
+		; 	// Start DSP
+		; 	for (i = 0; i<1; i++)
+0002F	0700 		LI R7,0
+00030	D3CF		STXS R7,BP-2
+	FFFE 
+00032	785B 		SJMP	L19
+		
+00033		L16
+		; 	{
+		; 		for (j=0; j<8; j++)
+00033	0700 		LI R7,0
+00034	D3CF		STXS R7,BP-1
+	FFFF 
+00036	7816 		SJMP L23
+		
+00037		L20
+00037	830D 		LW	R3,BP
+00038	2B0B 		SBI	R3,11
+00039	C6B9 		LX	R6,DP0+R3+9
+0003A	F693 		SHL R6,3
+0003B	D64A		ADI	R6,_dspRouting_In
+	0000 R
+0003D	C1BA 		LX	R1,DP0+R3+10
+0003E	9106 		ADD R1,R6
+0003F	D790 		LX R7,DP1+R1
+00040	7E07 		XPUSH  R7
+00041	D7C8		XCALL _getBus
+	0008 R
+00043	860D 		LW R6,BP
+00044	2E0A 		SBI	R6,10
+00045	830D 		LW	R3,BP
+00046	2B0B 		SBI	R3,11
+00047	C1BA 		LX	R1,DP0+R3+10
+00048	9106 		ADD R1,R6
+00049	C890 		STX R0,DP0+R1
+		
+0004A	C7BA 		LX	R7,DP0+R3+10
+0004B	1701 		ADI R7,1
+0004C	CFBA 		STX	R7,DP0+R3+10
+		
+0004D		L23
+0004D	830D 		LW	R3,BP
+0004E	2B0B 		SBI	R3,11
+0004F	C6BA 		LX	R6,DP0+R3+10
+00050	0E08 		CPI	R6,8
+00051	E1E5 		JB L20
+		; 			rout[j] = getBus( dspRouting_In[i][j] );
+		; 		_DSProutInEx( dsp[dspIndex], rout );
+00052	820D 		LW	R2,BP
+00053	2A0A 		SBI	R2,10
+00054	C1B0 		LX	R1,DP0+R3
+00055	D14A		ADI	R1,_dsp
+	0000 R
+00057	C490 		LX	R4,DP0+R1
+00058	D6C8		LCALL	__DSProutInEx$R4R2$R1R7
+	0000 RE
+		; 
+		; 		for (j=0; j<8; j++)
+0005A	0700 		LI R7,0
+0005B	D3CF		STXS R7,BP-1
+	FFFF 
+0005D	7816 		SJMP L27
+		
+0005E		L24
+0005E	830D 		LW	R3,BP
+0005F	2B0B 		SBI	R3,11
+00060	C6B9 		LX	R6,DP0+R3+9
+00061	F693 		SHL R6,3
+00062	D64A		ADI	R6,_dspRouting_Out
+	0008 R
+00064	C1BA 		LX	R1,DP0+R3+10
+00065	9106 		ADD R1,R6
+00066	D790 		LX R7,DP1+R1
+00067	7E07 		XPUSH  R7
+00068	D7C8		XCALL _getBus
+	0008 R
+0006A	860D 		LW R6,BP
+0006B	2E0A 		SBI	R6,10
+0006C	830D 		LW	R3,BP
+0006D	2B0B 		SBI	R3,11
+0006E	C1BA 		LX	R1,DP0+R3+10
+0006F	9106 		ADD R1,R6
+00070	C890 		STX R0,DP0+R1
+		
+00071	C7BA 		LX	R7,DP0+R3+10
+00072	1701 		ADI R7,1
+00073	CFBA 		STX	R7,DP0+R3+10
+		
+00074		L27
+00074	830D 		LW	R3,BP
+00075	2B0B 		SBI	R3,11
+00076	C6BA 		LX	R6,DP0+R3+10
+00077	0E08 		CPI	R6,8
+00078	E1E5 		JB L24
+00079	870D 		LW R7,BP
+0007A	2F0A 		SBI	R7,10
+0007B	C74D 		PUSH	R7
+0007C	C1B0 		LX	R1,DP0+R3
+0007D	D14A		ADI	R1,_dsp
+	0000 R
+0007F	C190 		LX	R1,DP0+R1
+00080	C24F 		POP	R2
+00081	D6C8		LCALL	__DSProutEx$R1R2$R3
+	0000 RE
+00083	C1B0 		LX	R1,DP0+R3
+00084	D14A		ADI	R1,_dsp
+	0000 R
+00086	C490 		LX	R4,DP0+R1
+00087	D6C8		LCALL	__StartDSP$R4$
+	0000 RE
+		
+00089	830D 		LW	R3,BP
+0008A	2B0B 		SBI	R3,11
+0008B	C7B9 		LX	R7,DP0+R3+9
+0008C	1701 		ADI R7,1
+0008D	CFB9 		STX	R7,DP0+R3+9
+		
+0008E		L19
+0008E	D2CE		LXS R6,BP-2
+	FFFE 
+00090	0E01 		CPI	R6,1
+00091	E1A1 		JB	L16
+		
+00092	D5C8 		XRET 0
+			EXTRN _dsp1InitAndRoute
+00093	----
+00000			.area bss(RAM,REL,CON)
+			PUBLIC _dsp
+00000		_dsp	DS 4
+			EXTRN	__DSProutInEx$R4R2$R1R7
+			EXTRN	__DSProutEx$R1R2$R3
+			EXTRN	__StartDSP$R4$
+00004	----
+!0 error(s) 0 warning(s)
